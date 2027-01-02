@@ -1,0 +1,2268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solo Leveling System — Level 100 Hunter Console</title>
+  <meta name="description" content="Solo Leveling System — Level 100 Progressive Overload Workout Tracker & Real-Life Shadow Army PWA." />
+  <meta name="theme-color" content="#061529" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Solo System" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <script src="./tailwindcss.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(ellipse 90% 55% at 50% 0%, rgba(0, 150, 255, 0.22), transparent 65%),
+        radial-gradient(ellipse 65% 40% at 85% 35%, rgba(0, 212, 255, 0.12), transparent 60%),
+        radial-gradient(ellipse 65% 40% at 15% 75%, rgba(14, 116, 214, 0.14), transparent 60%),
+        linear-gradient(180deg, #040914 0%, #071426 48%, #040a15 100%);
+      background-attachment: fixed;
+      color: #eaf6ff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    /* Glowing System Typography */
+    .sys-glow-text {
+      text-shadow: 0 0 14px rgba(56, 189, 248, 0.65), 0 0 28px rgba(0, 162, 255, 0.3);
+    }
+    .sys-title-slant {
+      font-style: italic;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+    .sys-spaced {
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #5ecbff;
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
+    }
+
+    /* Chamfered LVL Frame */
+    .lvl-plate-wrap {
+      position: relative;
+      filter: drop-shadow(0 0 16px rgba(0, 212, 255, 0.48));
+    }
+    .lvl-plate {
+      background: linear-gradient(180deg, rgba(10, 34, 62, 0.94) 0%, rgba(5, 19, 38, 0.96) 100%);
+      border: 2px solid #22d3ee;
+      clip-path: polygon(
+        18px 0%, calc(100% - 18px) 0%, 100% 18px,
+        100% calc(100% - 18px), calc(100% - 18px) 100%,
+        18px 100%, 0% calc(100% - 18px), 0% 18px
+      );
+      position: relative;
+    }
+    .lvl-plate::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      clip-path: polygon(
+        14px 0%, calc(100% - 14px) 0%, 100% 14px,
+        100% calc(100% - 14px), calc(100% - 14px) 100%,
+        14px 100%, 0% calc(100% - 14px), 0% 14px
+      );
+      pointer-events: none;
+    }
+
+    /* Glowing QUEST INFO Panel */
+    .holo-quest-panel {
+      background: linear-gradient(180deg, rgba(10, 56, 118, 0.86) 0%, rgba(7, 36, 82, 0.90) 68%, rgba(12, 74, 152, 0.92) 100%);
+      border: 1.5px solid #38bdf8;
+      box-shadow:
+        0 0 32px rgba(0, 174, 255, 0.38),
+        0 20px 44px rgba(0, 0, 0, 0.55),
+        inset 0 0 28px rgba(56, 189, 248, 0.22);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Standard System Card */
+    .holo-card {
+      background: linear-gradient(180deg, rgba(8, 25, 50, 0.90) 0%, rgba(5, 16, 34, 0.94) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      box-shadow: 0 0 18px rgba(0, 140, 255, 0.14), inset 0 1px 0 rgba(125, 211, 252, 0.14);
+      backdrop-filter: blur(8px);
+    }
+    .holo-card:hover {
+      border-color: rgba(56, 189, 248, 0.72);
+    }
+
+    /* Mini Notification Chips */
+    .mini-notif {
+      background: rgba(6, 20, 42, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      box-shadow: 0 0 14px rgba(0, 168, 255, 0.22);
+    }
+
+    /* Square + Stat Button */
+    .stat-plus-btn {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      background: rgba(12, 37, 74, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #a5e3ff;
+      font-weight: 700;
+      font-size: 16px;
+      transition: all 0.16s ease;
+    }
+    .stat-plus-btn:hover:not(:disabled) {
+      background: rgba(14, 165, 233, 0.28);
+      border-color: #38bdf8;
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+    }
+    .stat-plus-btn:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
+    }
+
+    /* Hero Image Mask Blend */
+    .hero-art-wrap {
+      position: relative;
+      overflow: hidden;
+      mask-image: linear-gradient(180deg, transparent 0%, black 14%, black 80%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 14%, black 80%, transparent 100%);
+    }
+
+    /* Bottom Dock */
+    .bottom-dock {
+      background: rgba(4, 12, 26, 0.94);
+      border-top: 1px solid rgba(56, 189, 248, 0.4);
+      box-shadow: 0 -8px 28px rgba(0, 132, 255, 0.18);
+      backdrop-filter: blur(12px);
+    }
+
+    /* Shimmer & Animations */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.93); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes pulseCyan {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.45); }
+      50% { box-shadow: 0 0 0 7px rgba(34, 211, 238, 0); }
+    }
+    @keyframes barFlow {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(200%); }
+    }
+    .anim-up { animation: fadeSlideUp 0.28s ease-out both; }
+    .anim-pop { animation: popIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .pulse-cyan { animation: pulseCyan 2s infinite; }
+    .xp-flow::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.38), transparent);
+      animation: barFlow 2.5s infinite;
+    }
+
+    /* Lightning accent SVG corners */
+    .lightning-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.26;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(5, 14, 30, 0.6); }
+    ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.38); border-radius: 99px; }
+
+    /* Modal Backdrop & Card (WebView / mobile safe — zero vh clipping or backdrop-filter bugs) */
+    .sys-backdrop {
+      background: rgba(2, 7, 16, 0.88);
+    }
+    .sys-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: rgba(2, 7, 16, 0.88);
+      padding: 16px 14px 48px;
+    }
+    .sys-modal-overlay.is-open {
+      display: block;
+    }
+    .sys-modal-card {
+      width: 100%;
+      margin: 24px auto;
+      height: auto;
+      max-height: none;
+      overflow: visible;
+      border-radius: 16px;
+      border: 1.5px solid #38bdf8;
+      background: linear-gradient(180deg, rgba(10, 48, 102, 0.98) 0%, rgba(6, 24, 54, 0.99) 100%);
+      box-shadow: 0 0 28px rgba(0, 174, 255, 0.32), 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+    .sys-modal-card-dark {
+      width: 100%;
+      margin: 24px auto;
+      height: auto;
+      max-height: none;
+      overflow: visible;
+      border-radius: 16px;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      background: linear-gradient(180deg, rgba(8, 25, 50, 0.98) 0%, rgba(5, 16, 34, 0.99) 100%);
+      box-shadow: 0 0 22px rgba(0, 140, 255, 0.22), 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    input, select, textarea {
+      background: rgba(4, 15, 32, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #eaf6ff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #22d3ee;
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.25);
+    }
+  </style>
+</head>
+<body class="pb-24 relative overflow-x-hidden">
+
+  <!-- Atmospheric Lightning Overlay -->
+  <svg class="lightning-bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+    <path d="M1200 0 L1145 95 L1190 120 L1115 245 L1160 260 L1080 390" stroke="#38bdf8" stroke-width="1.3" opacity="0.65"/>
+    <path d="M1145 95 L1085 150 L1110 170" stroke="#7dd3fc" stroke-width="0.9" opacity="0.5"/>
+    <path d="M135 895 L195 795 L160 765 L240 650 L195 620 L275 510" stroke="#38bdf8" stroke-width="1.2" opacity="0.55"/>
+    <path d="M1300 895 L1255 810 L1285 785 L1220 690" stroke="#22d3ee" stroke-width="1.1" opacity="0.5"/>
+    <path d="M90 140 L140 200 L118 220 L175 295" stroke="#38bdf8" stroke-width="1" opacity="0.4"/>
+  </svg>
+
+  <!-- Toast Stack -->
+  <div id="toast-stack" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-[calc(100%-2rem)] pointer-events-none"></div>
+
+  <!-- Top Utility Bar -->
+  <header class="relative z-10 max-w-4xl mx-auto px-4 pt-3 pb-1 flex items-center justify-between gap-2">
+    <button onclick="openSettingsModal()" class="flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-[#061529]/80 border border-sky-400/35 hover:border-sky-300 text-xs font-mono text-sky-200 transition-colors cursor-pointer">
+      <svg class="w-3.5 h-3.5 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span id="top-hunter-name" class="truncate max-w-[130px]">Hunter</span>
+      <span id="top-rank-pill" class="px-1.5 py-0.5 rounded bg-sky-400/20 text-cyan-200 font-bold">E-RANK</span>
+    </button>
+
+    <div class="flex items-center gap-2">
+      <button onclick="switchTab('stats')" id="top-sp-pill" class="hidden pulse-cyan px-2.5 py-1.5 rounded-full bg-cyan-500/20 border border-cyan-300 text-xs font-mono font-bold text-cyan-200 cursor-pointer">
+        +<span id="top-sp-count">0</span> SP
+      </button>
+      <button id="pwa-install-btn" onclick="triggerInstallApp()" class="hidden px-2.5 py-1.5 rounded-full bg-cyan-400/20 border border-cyan-300 text-xs font-mono font-bold text-cyan-100 cursor-pointer">Install</button>
+      <button onclick="toggleSound()" id="sound-btn" title="Toggle System Chime" class="w-8 h-8 rounded-full bg-[#061529]/80 border border-sky-400/35 hover:border-sky-300 flex items-center justify-center text-sky-200 cursor-pointer">
+        <svg id="snd-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        <svg id="snd-off" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Sandboxed Storage Notice (only shown if browser blocks localStorage) -->
+  <div id="storage-warn-banner" class="hidden relative z-10 max-w-4xl mx-auto px-3 sm:px-5 pt-2">
+    <div class="rounded-xl bg-amber-500/15 border border-amber-400/55 px-3.5 py-2.5 flex items-start justify-between gap-2.5 text-xs">
+      <div class="text-amber-100 leading-relaxed">
+        <strong class="font-mono text-amber-300">SAVE NOTICE:</strong> This preview viewer resets local storage when closed. Tap <button onclick="openSettingsModal()" class="underline font-bold text-white cursor-pointer">Config → Save Code</button> to copy/restore your progress anytime, or download &amp; open the HTML in Chrome/Safari for permanent auto-save.
+      </div>
+      <button onclick="dismissStorageWarn()" class="text-amber-200 hover:text-white px-1 cursor-pointer shrink-0">✕</button>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="relative z-10 max-w-4xl mx-auto px-3 sm:px-5 pt-2 pb-6">
+
+    <!-- ==================== TAB 1: DAILY QUEST (Reference Image 1) ==================== -->
+    <section id="panel-quest" class="tab-panel anim-up space-y-5">
+
+      <!-- Big Slanted Headline -->
+      <div class="text-center pt-1">
+        <div class="sys-title-slant text-2xl sm:text-3xl leading-none text-cyan-300 sys-glow-text">FINISH</div>
+        <h1 class="sys-title-slant text-3xl sm:text-4xl leading-tight text-white tracking-wider mt-0.5">DAILY QUEST</h1>
+      </div>
+
+      <!-- LVL Frame + Side Notifications -->
+      <div class="relative flex items-center justify-center gap-4">
+        <!-- Left Mini Notification (desktop) -->
+        <div class="hidden md:block mini-notif rounded-md p-2.5 w-40 -mt-3">
+          <div class="flex items-center gap-1.5 text-[11px] font-mono font-bold text-cyan-200 border-b border-sky-400/30 pb-1 mb-1.5">
+            <span class="w-3.5 h-3.5 rounded-full border border-cyan-300 inline-flex items-center justify-center text-[10px]">!</span>
+            NOTIFICATION
+          </div>
+          <div id="mini-notif-left" class="space-y-0.5 text-[11px] font-mono text-sky-200/85">
+            <div>System Online</div>
+            <div>Path: LVL 100</div>
+          </div>
+        </div>
+
+        <!-- Center Chamfered LVL Plate -->
+        <div class="lvl-plate-wrap w-full max-w-[310px]">
+          <div class="lvl-plate px-6 py-3.5 text-center">
+            <div class="text-xs font-mono tracking-[0.22em] text-cyan-300 uppercase mb-0.5">
+              <span id="plate-arc">Awakening</span> · <span id="plate-max">MAX 100</span>
+            </div>
+            <div class="text-4xl sm:text-5xl font-black tracking-wide text-white leading-none sys-glow-text">
+              LVL <span id="plate-level">1</span>
+            </div>
+            <div class="text-sm font-semibold text-sky-100/90 mt-1">
+              Day <span id="plate-day">1</span>
+            </div>
+            <!-- Compact XP Bar inside LVL plate -->
+            <div class="mt-2.5">
+              <div class="flex justify-between text-[11px] font-mono text-cyan-200/90 mb-1 tabular-nums">
+                <span>EXP <span id="plate-xp">0</span>/<span id="plate-xp-next">60</span></span>
+                <span id="plate-xp-pct">0%</span>
+              </div>
+              <div class="h-2 w-full rounded-full bg-[#020914] border border-sky-400/45 overflow-hidden relative">
+                <div id="plate-xp-bar" class="h-full bg-gradient-to-r from-sky-500 via-cyan-400 to-sky-200 rounded-full transition-all duration-500 relative xp-flow" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Mini Notification (desktop) -->
+        <div class="hidden md:block mini-notif rounded-md p-2.5 w-40 mt-5">
+          <div class="flex items-center gap-1.5 text-[11px] font-mono font-bold text-cyan-200 border-b border-sky-400/30 pb-1 mb-1.5">
+            <span class="w-3.5 h-3.5 rounded-full border border-cyan-300 inline-flex items-center justify-center text-[10px]">!</span>
+            ARMY STATUS
+          </div>
+          <div id="mini-notif-right" class="space-y-0.5 text-[11px] font-mono text-sky-200/85">
+            <div>0 Shadows Ready</div>
+            <div>Next: Ashfang (Lv.2)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Hunter Artwork + Overlapping Glowing QUEST INFO Card -->
+      <div class="relative max-w-xl mx-auto">
+        <!-- Artwork -->
+        <div class="hero-art-wrap w-full max-w-[500px] mx-auto -mb-14 sm:-mb-20 pointer-events-none select-none">
+          <img
+            id="hero-hunter-img"
+            src="./hero.jpg"
+            alt="Hunter doing push-ups with glowing cyan aura"
+            class="w-full h-auto block rounded-xl"
+          />
+        </div>
+
+        <!-- Glowing Translucent QUEST INFO Window -->
+        <div class="relative z-10 max-w-md mx-auto">
+          <div class="holo-quest-panel rounded-2xl p-5 sm:p-6 space-y-4">
+            <!-- Header -->
+            <div class="text-center space-y-1.5">
+              <div class="inline-flex items-center gap-2 text-lg sm:text-xl font-extrabold tracking-wide text-white">
+                <span class="w-6 h-6 rounded-full border-2 border-cyan-200 inline-flex items-center justify-center text-sm leading-none">!</span>
+                QUEST INFO
+              </div>
+              <div>
+                <div id="daily-arc-name" class="text-sm sm:text-base font-semibold text-white underline underline-offset-4 decoration-sky-300/70">
+                  Main Character Training Arc
+                </div>
+              </div>
+            </div>
+
+            <!-- Progressive Overload Stage Control -->
+            <div class="rounded-xl bg-[#031024]/75 border border-sky-400/30 px-3 py-2 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[11px] font-mono font-bold text-cyan-300 uppercase tracking-wider">
+                  Overload Stage <span id="ov-stage-num">1</span> · <span id="ov-stage-label" class="text-white">Newbie Base</span>
+                </div>
+                <div class="text-[11px] text-sky-200/80 font-mono truncate" id="ov-stage-next">Next rep bump after 2 clears</div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="adjustOverloadStage(-1)" title="Make easier (step down stage)" class="w-7 h-7 rounded-md bg-[#061830] border border-sky-400/40 hover:border-cyan-300 text-cyan-200 font-mono font-bold text-sm cursor-pointer">−</button>
+                <button onclick="adjustOverloadStage(1)" title="Make harder (step up stage)" class="w-7 h-7 rounded-md bg-[#061830] border border-sky-400/40 hover:border-cyan-300 text-cyan-200 font-mono font-bold text-sm cursor-pointer">+</button>
+              </div>
+            </div>
+
+            <!-- GOAL Checklist -->
+            <div class="space-y-2.5 pt-1">
+              <div class="flex items-center justify-between text-xs font-mono tracking-wider text-sky-200 uppercase">
+                <span>GOAL (tap to log reps):</span>
+                <button onclick="openAddGoalModal()" class="text-cyan-200 hover:text-white underline underline-offset-2 cursor-pointer">+ Add Goal</button>
+              </div>
+              <div id="daily-goals-list" class="space-y-2"></div>
+            </div>
+
+            <!-- Warning + Beginner Tip -->
+            <p class="text-center text-xs leading-relaxed text-sky-100/90 pt-1">
+              <span class="font-bold text-rose-400">WARNING</span> - Failure to complete the quest within the allotted time will incur an appropriate penalty.
+              <span class="block text-[11px] text-cyan-200/80 mt-1">Newbie rule: split reps into tiny sets anytime. Targets grow slowly toward 100 as you get stronger.</span>
+            </p>
+
+            <!-- Live Countdown Timer -->
+            <div class="flex items-center justify-center gap-2 text-sm font-mono font-semibold text-white tabular-nums">
+              <svg class="w-4 h-4 text-cyan-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span id="daily-countdown">00:00:00</span>
+            </div>
+          </div>
+
+          <!-- Big White Pill CTA (Reference Image 1) -->
+          <div class="mt-4 flex flex-col sm:flex-row items-center justify-center gap-2.5">
+            <button id="main-quest-cta" onclick="handleMainQuestCTA()" class="w-full sm:w-auto sm:min-w-[260px] py-3 px-8 rounded-full bg-slate-100 hover:bg-white text-slate-950 font-bold text-sm tracking-wide shadow-[0_0_24px_rgba(56,189,248,0.45)] transition-all cursor-pointer">
+              Start Quest
+            </button>
+            <button onclick="resetDailyTraining()" class="w-full sm:w-auto py-3 px-4 rounded-full bg-[#071a33]/90 border border-sky-400/40 hover:border-sky-300 text-xs font-mono text-sky-200 cursor-pointer">
+              New Day
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real-Life Quests & Side Raids Section -->
+      <div class="pt-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="sys-spaced text-sm font-bold">Extra Quests & Raids</h2>
+            <p class="text-xs text-sky-200/70 mt-0.5">Complete real-life tasks to earn XP toward Level 100.</p>
+          </div>
+          <button onclick="openNewQuestModal()" class="px-3.5 py-2 rounded-lg bg-sky-500/20 border border-cyan-300/60 hover:bg-sky-500/35 text-xs font-mono font-bold text-cyan-100 cursor-pointer">
+            + New Quest
+          </button>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button data-qfilter="all" onclick="setQuestFilter('all')" class="qf-btn px-3 py-1.5 rounded-md text-xs font-mono cursor-pointer">All</button>
+          <button data-qfilter="active" onclick="setQuestFilter('active')" class="qf-btn px-3 py-1.5 rounded-md text-xs font-mono cursor-pointer">Active</button>
+          <button data-qfilter="side" onclick="setQuestFilter('side')" class="qf-btn px-3 py-1.5 rounded-md text-xs font-mono cursor-pointer">Side</button>
+          <button data-qfilter="boss" onclick="setQuestFilter('boss')" class="qf-btn px-3 py-1.5 rounded-md text-xs font-mono cursor-pointer">Boss Raids</button>
+          <button data-qfilter="done" onclick="setQuestFilter('done')" class="qf-btn px-3 py-1.5 rounded-md text-xs font-mono cursor-pointer">Cleared</button>
+        </div>
+
+        <div id="extra-quest-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LEVEL 100 PATH ==================== -->
+    <section id="panel-path" class="tab-panel hidden anim-up space-y-5">
+      <div class="text-center space-y-1">
+        <div class="sys-spaced text-sm font-bold">LEVEL 100 PATH</div>
+        <h2 class="text-2xl font-extrabold text-white">The Road to Shadow Sovereign</h2>
+        <p class="text-xs text-sky-200/75 max-w-md mx-auto">100 Levels · 10 Arcs · Every level grants <span class="text-cyan-300 font-mono font-bold" id="path-sp-rate">+3</span> stat points and unlocks a new Real-Life Shadow Companion.</p>
+      </div>
+
+      <!-- Overall 1-100 Progress -->
+      <div class="holo-card rounded-2xl p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-mono text-cyan-300 uppercase">Current Journey Progress</div>
+            <div class="text-2xl font-black text-white tabular-nums mt-0.5">LVL <span id="path-cur-lvl">1</span> <span class="text-base font-mono text-sky-300/70">/ 100</span></div>
+          </div>
+          <div class="text-right font-mono">
+            <div class="text-xs text-sky-200/75">Total XP Earned</div>
+            <div class="text-lg font-bold text-cyan-300 tabular-nums" id="path-total-xp">0</div>
+          </div>
+        </div>
+        <div class="h-3 rounded-full bg-[#020914] border border-sky-400/45 overflow-hidden relative">
+          <div id="path-bar" class="h-full bg-gradient-to-r from-sky-600 via-cyan-400 to-sky-100 rounded-full transition-all duration-500 relative xp-flow" style="width: 1%"></div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 pt-1 text-center font-mono text-xs">
+          <div class="p-2 rounded-lg bg-[#041226] border border-sky-400/25">
+            <div class="text-sky-200/70">Next Level</div>
+            <div class="text-white font-bold mt-0.5"><span id="path-xp-left">60</span> XP</div>
+          </div>
+          <div class="p-2 rounded-lg bg-[#041226] border border-sky-400/25">
+            <div class="text-sky-200/70">Shadows</div>
+            <div class="text-cyan-300 font-bold mt-0.5"><span id="path-shadows-count">0</span> / 99</div>
+          </div>
+          <div class="p-2 rounded-lg bg-[#041226] border border-sky-400/25">
+            <div class="text-sky-200/70">Quests Cleared</div>
+            <div class="text-emerald-300 font-bold mt-0.5" id="path-quests-done">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 Arc Roadmap -->
+      <div id="path-arcs-list" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 3: STATS + SHADOW PREVIEW (Reference Image 2) ==================== -->
+    <section id="panel-stats" class="tab-panel hidden anim-up space-y-5">
+      <!-- STATS Panel -->
+      <div class="holo-card rounded-2xl p-5 sm:p-6 space-y-5 max-w-2xl mx-auto">
+        <div class="text-center">
+          <h2 class="sys-spaced text-lg font-extrabold">STATS</h2>
+        </div>
+
+        <!-- Glowing Cyan Pentagon Radar -->
+        <div class="flex items-center justify-center">
+          <svg id="stats-radar-svg" viewBox="0 0 320 285" class="w-full max-w-[320px] h-auto"></svg>
+        </div>
+
+        <!-- Stat Allocation Rows (exact Image 2 layout) -->
+        <div id="stats-rows-list" class="divide-y divide-sky-400/15"></div>
+
+        <!-- Footer Status Line -->
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-2 text-sm">
+          <span id="stats-sp-caption" class="text-sky-200/75">Level up to earn 3 stat points.</span>
+          <button onclick="requestConfirm('respec')" class="text-xs font-mono text-sky-300/80 hover:text-cyan-200 underline underline-offset-4 cursor-pointer">
+            Reset Points
+          </button>
+        </div>
+      </div>
+
+      <!-- SHADOW ARMY Preview Panel right below STATS (matching Reference Image 2!) -->
+      <div class="holo-card rounded-2xl p-5 sm:p-6 space-y-4 max-w-2xl mx-auto">
+        <div class="text-center">
+          <h2 class="sys-spaced text-lg font-extrabold">SHADOW ARMY</h2>
+        </div>
+        <div class="flex items-center justify-between text-sm font-mono">
+          <span class="text-sky-100"><span id="stats-sh-count">0</span> shadow(s)</span>
+          <span class="text-sky-200/80" id="stats-sh-next">Next one at level 2</span>
+        </div>
+        <div id="stats-sh-preview" class="space-y-3"></div>
+        <div class="pt-2 border-t border-sky-400/20 flex flex-wrap items-center justify-between gap-2 text-xs text-sky-200/80">
+          <span>To use a power, summon it here or copy its command into chat.</span>
+          <button onclick="switchTab('shadows')" class="text-cyan-300 font-mono font-bold hover:text-white cursor-pointer">Open Army →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: REAL-LIFE SHADOW ARMY ==================== -->
+    <section id="panel-shadows" class="tab-panel hidden anim-up space-y-5">
+      <div class="text-center space-y-1">
+        <div class="sys-spaced text-sm font-bold">SHADOW ARMY</div>
+        <h2 class="text-2xl font-extrabold text-white">Real-Life Situation Companions</h2>
+        <p class="text-xs text-sky-200/75 max-w-lg mx-auto">Every level up (2 → 100) extracts a shadow trained to help you in a specific real-life situation. Summon one anytime you're stuck — clearing a situation earns <span class="text-cyan-300 font-mono font-bold">+25 XP</span>.</p>
+      </div>
+
+      <!-- Interactive Real-Life Situation Finder -->
+      <div class="holo-quest-panel rounded-2xl p-5 space-y-3.5">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="text-xs font-mono font-bold tracking-widest uppercase text-cyan-200">⚡ What situation are you facing right now?</div>
+          <span class="text-xs font-mono text-sky-200/80"><span id="army-unlocked-count">0</span> unlocked</span>
+        </div>
+        <div class="flex gap-2">
+          <input id="situation-input" type="text" placeholder="e.g., procrastinating, stressed, need idea, tough conversation, tired..." oninput="renderSituationMatch()" class="flex-1 px-3.5 py-2.5 rounded-xl text-sm" />
+          <button onclick="summonMatchedShadow()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-white text-slate-950 font-bold text-xs cursor-pointer shrink-0">
+            Summon
+          </button>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="quick-situation-chips"></div>
+        <div id="situation-match-box" class="hidden rounded-xl bg-[#041226]/90 border border-cyan-400/45 p-3.5 text-xs"></div>
+      </div>
+
+      <!-- Shadow Filter Tabs -->
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div class="flex gap-1.5">
+          <button data-sfilter="unlocked" onclick="setShadowFilter('unlocked')" class="sf-btn px-3 py-1.5 rounded-md text-xs font-mono cursor-pointer">Unlocked</button>
+          <button data-sfilter="upcoming" onclick="setShadowFilter('upcoming')" class="sf-btn px-3 py-1.5 rounded-md text-xs font-mono cursor-pointer">Upcoming Roster</button>
+          <button data-sfilter="all" onclick="setShadowFilter('all')" class="sf-btn px-3 py-1.5 rounded-md text-xs font-mono cursor-pointer">All</button>
+        </div>
+        <div class="text-xs font-mono text-sky-200/75" id="army-next-unlock-txt">Next shadow at Level 2</div>
+      </div>
+
+      <!-- Shadow Roster Grid -->
+      <div id="shadow-army-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== BOTTOM ICON DOCK (Reference Image 1) ==================== -->
+  <nav class="bottom-dock fixed bottom-0 left-0 right-0 z-30">
+    <div class="max-w-lg mx-auto grid grid-cols-4 h-16 px-2">
+      <button data-nav="quest" onclick="switchTab('quest')" class="dock-btn flex flex-col items-center justify-center gap-1 cursor-pointer transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M4 9.5v5"/><path d="M20 9.5v5"/><path d="M8 6.5v11"/><path d="M16 6.5v11"/></svg>
+        <span class="text-[11px] font-mono">Quest</span>
+      </button>
+      <button data-nav="path" onclick="switchTab('path')" class="dock-btn flex flex-col items-center justify-center gap-1 cursor-pointer transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 14 15 20 7"/><polyline points="15 7 20 7 20 12"/></svg>
+        <span class="text-[11px] font-mono">Lv.100</span>
+      </button>
+      <button data-nav="stats" onclick="switchTab('stats')" class="dock-btn relative flex flex-col items-center justify-center gap-1 cursor-pointer transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="8"/><line x1="18" y1="20" x2="18" y2="4"/></svg>
+        <span class="text-[11px] font-mono">Stats</span>
+        <span id="dock-sp-dot" class="hidden absolute top-2 right-6 w-2 h-2 rounded-full bg-cyan-300 shadow-[0_0_8px_#22d3ee]"></span>
+      </button>
+      <button data-nav="shadows" onclick="switchTab('shadows')" class="dock-btn flex flex-col items-center justify-center gap-1 cursor-pointer transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.9 6.2 6.8.8-5 4.7 1.3 6.8L12 17.2 6 20.5l1.3-6.8-5-4.7 6.8-.8L12 2z"/></svg>
+        <span class="text-[11px] font-mono">Shadows</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODAL: SUMMON SHADOW PROTOCOL ==================== -->
+  <div id="shadow-modal" class="sys-modal-overlay" onclick="if(event.target===this) closeModal('shadow-modal')">
+    <div class="sys-modal-card max-w-md p-5 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0 flex-1">
+          <div class="text-xs font-mono tracking-widest uppercase text-cyan-200" id="sm-subtitle">SHADOW PROTOCOL</div>
+          <h3 class="text-2xl font-black text-white mt-0.5 break-words" id="sm-name">Igris</h3>
+          <div class="text-xs font-mono text-sky-200/90 mt-0.5" id="sm-domain">Anti-Procrastination · Unlocked Lv.3</div>
+        </div>
+        <button onclick="closeModal('shadow-modal')" aria-label="Close" class="w-8 h-8 rounded-lg bg-[#041226]/70 border border-sky-400/35 text-sky-200 hover:text-white text-base flex items-center justify-center shrink-0 cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-3 rounded-xl bg-[#041226]/90 border border-sky-400/35 text-xs leading-relaxed">
+        <span class="font-mono font-bold text-cyan-300 uppercase">Situation: </span>
+        <span id="sm-situation" class="text-sky-100"></span>
+      </div>
+
+      <div class="space-y-2">
+        <div class="text-xs font-mono font-bold text-cyan-200 uppercase tracking-wider">Tactical Action Protocol</div>
+        <div id="sm-steps" class="space-y-2"></div>
+      </div>
+
+      <div class="p-3 rounded-xl bg-sky-500/10 border border-cyan-300/35 text-xs italic text-sky-100" id="sm-mantra"></div>
+
+      <div class="p-3 rounded-xl bg-[#041226]/90 border border-sky-400/30 space-y-2">
+        <div class="text-[11px] font-mono uppercase text-sky-300">Copy Command to Use Live in Chat</div>
+        <div id="sm-prompt" class="text-xs font-mono text-cyan-100 break-words"></div>
+        <button onclick="copyShadowPrompt()" class="w-full py-2 rounded-lg bg-sky-500/25 border border-cyan-300/60 hover:bg-sky-500/40 text-xs font-mono font-bold text-white cursor-pointer">
+          Copy Command
+        </button>
+      </div>
+
+      <div class="flex gap-2">
+        <button onclick="closeModal('shadow-modal')" class="flex-1 py-2.5 rounded-xl bg-[#041226] border border-sky-400/35 text-xs font-semibold text-sky-200 cursor-pointer">Close</button>
+        <button id="sm-clear-btn" onclick="completeSituationWithShadow()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-white text-slate-950 font-bold text-xs cursor-pointer">
+          Situation Cleared (+25 XP)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LEVEL UP & ARISE ==================== -->
+  <div id="levelup-modal" class="sys-modal-overlay" onclick="if(event.target===this) closeModal('levelup-modal')">
+    <div class="sys-modal-card max-w-md p-6 text-center space-y-4">
+      <div class="text-xs font-mono font-bold tracking-[0.28em] text-cyan-200 uppercase">[SYSTEM NOTIFICATION]</div>
+      <h2 class="text-4xl font-black italic text-white sys-glow-text">LEVEL UP!</h2>
+      <div class="text-base font-mono text-sky-100">
+        LVL <span id="lu-old">1</span> <span class="text-cyan-300 mx-2">→</span> <span class="text-cyan-200 font-black text-xl">LVL <span id="lu-new">2</span></span>
+        <span class="text-sky-300/70 text-xs">/ 100</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="p-3 rounded-xl bg-[#041226]/90 border border-cyan-400/45">
+          <div class="text-[11px] font-mono text-sky-300 uppercase">Stat Points</div>
+          <div class="text-xl font-black font-mono text-cyan-200">+<span id="lu-sp">3</span></div>
+        </div>
+        <div class="p-3 rounded-xl bg-[#041226]/90 border border-cyan-400/45">
+          <div class="text-[11px] font-mono text-sky-300 uppercase">Shadows Extracted</div>
+          <div class="text-xl font-black font-mono text-white">+<span id="lu-sh-cnt">1</span></div>
+        </div>
+      </div>
+
+      <div class="text-left space-y-2">
+        <div class="text-xs font-mono text-center tracking-widest text-cyan-200 uppercase">“ARISE.” — New Real-Life Companion</div>
+        <div id="lu-sh-list" class="space-y-2 max-h-52 overflow-y-auto pr-1"></div>
+      </div>
+
+      <div class="flex gap-2 pt-1">
+        <button onclick="closeLevelUp('stats')" class="flex-1 py-2.5 rounded-xl bg-[#041226] border border-cyan-300/50 text-xs font-bold text-cyan-100 cursor-pointer">
+          Spend Stat Points
+        </button>
+        <button onclick="closeLevelUp('shadows')" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-white text-slate-950 font-bold text-xs cursor-pointer">
+          Meet Shadow Army
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: NEW QUEST ==================== -->
+  <div id="quest-modal" class="sys-modal-overlay" onclick="if(event.target===this) closeModal('quest-modal')">
+    <div class="sys-modal-card-dark max-w-md p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="sys-spaced text-sm font-bold">Register Quest</h3>
+        <button onclick="closeModal('quest-modal')" class="text-sky-200 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="submitNewQuest(event)" class="space-y-3">
+        <div>
+          <label class="text-xs font-mono text-sky-200">Title *</label>
+          <input id="nq-title" required maxlength="70" placeholder="e.g., Study calculus 1 hour..." class="mt-1 w-full px-3 py-2 rounded-lg text-sm" />
+        </div>
+        <div>
+          <label class="text-xs font-mono text-sky-200">Notes</label>
+          <textarea id="nq-desc" rows="2" maxlength="160" placeholder="Optional details..." class="mt-1 w-full px-3 py-2 rounded-lg text-sm resize-none"></textarea>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="text-xs font-mono text-sky-200">Type</label>
+            <select id="nq-cat" class="mt-1 w-full px-2.5 py-2 rounded-lg text-xs">
+              <option value="side">Side</option>
+              <option value="boss">Boss Raid</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-mono text-sky-200">Rank</label>
+            <select id="nq-rank" onchange="suggestXp()" class="mt-1 w-full px-2.5 py-2 rounded-lg text-xs font-mono">
+              <option value="E">E (+30)</option>
+              <option value="D" selected>D (+55)</option>
+              <option value="C">C (+90)</option>
+              <option value="B">B (+140)</option>
+              <option value="A">A (+220)</option>
+              <option value="S">S (+350)</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-mono text-sky-200">XP</label>
+            <input id="nq-xp" type="number" min="5" max="5000" value="55" required class="mt-1 w-full px-2.5 py-2 rounded-lg text-xs font-mono" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeModal('quest-modal')" class="px-4 py-2 rounded-lg text-xs bg-[#041226] border border-sky-400/35 text-sky-200 cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-950 cursor-pointer">Add Quest</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD DAILY GOAL ==================== -->
+  <div id="goal-modal" class="sys-modal-overlay" onclick="if(event.target===this) closeModal('goal-modal')">
+    <div class="sys-modal-card-dark max-w-sm p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="sys-spaced text-sm font-bold">Add Daily Goal</h3>
+        <button onclick="closeModal('goal-modal')" class="text-sky-200 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="submitNewGoal(event)" class="space-y-3">
+        <div>
+          <label class="text-xs font-mono text-sky-200">Goal Name *</label>
+          <input id="ng-name" required maxlength="36" placeholder="e.g., PLANK (SEC), RUN (KM), READ" class="mt-1 w-full px-3 py-2 rounded-lg text-sm uppercase" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="text-xs font-mono text-sky-200">Target</label>
+            <input id="ng-target" type="number" min="1" max="1000" value="20" required class="mt-1 w-full px-3 py-2 rounded-lg text-sm font-mono" />
+          </div>
+          <div>
+            <label class="text-xs font-mono text-sky-200">Step (+ per tap)</label>
+            <input id="ng-step" type="number" min="1" max="200" value="5" required class="mt-1 w-full px-3 py-2 rounded-lg text-sm font-mono" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeModal('goal-modal')" class="px-4 py-2 rounded-lg text-xs bg-[#041226] border border-sky-400/35 text-sky-200 cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-950 cursor-pointer">Add Goal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SETTINGS & LOG ==================== -->
+  <div id="settings-modal" class="sys-modal-overlay" onclick="if(event.target===this) closeModal('settings-modal')">
+    <div class="sys-modal-card-dark max-w-md p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="sys-spaced text-sm font-bold">System Config</h3>
+        <button onclick="closeModal('settings-modal')" class="w-8 h-8 rounded-lg bg-[#041226]/70 border border-sky-400/35 text-sky-200 hover:text-white cursor-pointer">✕</button>
+      </div>
+
+      <!-- Live Storage Status -->
+      <div id="cfg-storage-box" class="rounded-xl bg-[#041226] border border-sky-400/30 p-3 text-xs space-y-1">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono text-sky-300 uppercase">Save Engine</span>
+          <span id="cfg-storage-badge" class="font-mono font-bold text-emerald-300">CHECKING...</span>
+        </div>
+        <p id="cfg-storage-desc" class="text-[11px] text-sky-200/80 leading-relaxed"></p>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="text-xs font-mono text-sky-200">Hunter Name</label>
+          <input id="cfg-name" type="text" maxlength="28" class="mt-1 w-full px-3 py-2 rounded-lg text-sm" />
+        </div>
+        <div>
+          <label class="text-xs font-mono text-sky-200">Daily Arc Title</label>
+          <input id="cfg-arc" type="text" maxlength="44" class="mt-1 w-full px-3 py-2 rounded-lg text-sm" />
+        </div>
+        <div>
+          <label class="text-xs font-mono text-sky-200">Stat Points Per Level Up</label>
+          <input id="cfg-sp" type="number" min="1" max="15" class="mt-1 w-full px-3 py-2 rounded-lg text-sm font-mono" />
+        </div>
+        <div>
+          <label class="text-xs font-mono text-sky-200">Progressive Overload Pace</label>
+          <select id="cfg-ov-pace" class="mt-1 w-full px-3 py-2 rounded-lg text-sm font-mono">
+            <option value="2">Every 2 Daily Clears (Safe & Steady)</option>
+            <option value="1">Every Daily Clear (Fast)</option>
+            <option value="0">Manual Only (Use − / + Buttons)</option>
+          </select>
+        </div>
+        <button onclick="saveConfig()" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-white text-slate-950 font-bold text-xs cursor-pointer">Save Config</button>
+      </div>
+
+      <!-- One-Tap Save Code (Works even in sandboxed preview viewers!) -->
+      <div class="border-t border-sky-400/20 pt-3 space-y-2">
+        <div class="text-xs font-mono text-cyan-300 uppercase">Save Code (Works Anywhere)</div>
+        <textarea id="cfg-save-code" rows="2" placeholder="Tap Copy Code to generate, or paste a saved code here..." class="w-full px-2.5 py-2 rounded-lg text-[11px] font-mono resize-none"></textarea>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="copySaveCode()" class="py-2 rounded-lg bg-cyan-500/20 border border-cyan-300/60 hover:bg-cyan-500/35 text-xs font-mono font-bold text-cyan-100 cursor-pointer">Copy Code</button>
+          <button onclick="loadSaveCode()" class="py-2 rounded-lg bg-[#041226] border border-sky-400/40 hover:border-cyan-300 text-xs font-mono text-sky-100 cursor-pointer">Load Code</button>
+        </div>
+      </div>
+
+      <div class="border-t border-sky-400/20 pt-3 space-y-2">
+        <div class="text-xs font-mono text-sky-300 uppercase">File Backup</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="exportSave()" class="py-2 rounded-lg bg-[#041226] border border-sky-400/35 text-xs font-mono text-sky-100 cursor-pointer">Export JSON</button>
+          <label class="py-2 rounded-lg bg-[#041226] border border-sky-400/35 text-xs font-mono text-sky-100 text-center cursor-pointer">
+            Import JSON
+            <input type="file" accept=".json,application/json" class="hidden" onchange="importSave(event)" />
+          </label>
+        </div>
+        <button onclick="requestConfirm('reset-all')" class="w-full py-2 rounded-lg bg-[#041226] border border-rose-500/45 text-xs font-mono text-rose-300 cursor-pointer">Reset System to LVL 1</button>
+      </div>
+
+      <div class="border-t border-sky-400/20 pt-3 space-y-2">
+        <div class="text-xs font-mono text-sky-300 uppercase">Recent System Log</div>
+        <div id="cfg-log-list" class="space-y-1.5 text-[11px] font-mono"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRM ==================== -->
+  <div id="confirm-modal" class="sys-modal-overlay" onclick="if(event.target===this) closeModal('confirm-modal')">
+    <div class="sys-modal-card-dark max-w-xs p-5 space-y-4">
+      <h3 id="confirm-title" class="text-sm font-mono font-bold text-white uppercase">Confirm</h3>
+      <p id="confirm-msg" class="text-xs text-sky-200/85"></p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('confirm-modal')" class="px-3.5 py-2 rounded-lg text-xs bg-[#041226] border border-sky-400/35 text-sky-200 cursor-pointer">Cancel</button>
+        <button onclick="execConfirm()" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-rose-500 text-white cursor-pointer">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'solo_leveling_system_v2';
+    const MAX_LEVEL = 100;
+
+    // 10-Arc Level 1 -> 100 Progression Path
+    const LEVEL_ARCS = [
+      { arc: 'Awakening', rank: 'E-RANK', min: 1, max: 10, focus: 'Daily baseline, habits & your first real-life shadows.' },
+      { arc: 'Iron Discipline', rank: 'D-RANK', min: 11, max: 20, focus: 'Defeat procrastination and build unstoppable consistency.' },
+      { arc: 'Instant Dungeon', rank: 'C-RANK', min: 21, max: 30, focus: 'Deep work sprints, skill mastery & steady energy.' },
+      { arc: 'Red Gate Survival', rank: 'B-RANK', min: 31, max: 40, focus: 'Composure under pressure, conflict & crisis recovery.' },
+      { arc: 'Double Dungeon', rank: 'A-RANK', min: 41, max: 50, focus: 'Strategic thinking, money mastery & big life decisions.' },
+      { arc: 'Job Change: Monarch', rank: 'S-RANK', min: 51, max: 60, focus: 'Command your schedule and mentor your own growth.' },
+      { arc: 'Demon Castle Ascent', rank: 'S+ RANK', min: 61, max: 70, focus: 'High-output craftsmanship & relentless endurance.' },
+      { arc: 'Guild Master Arc', rank: 'NATIONAL', min: 71, max: 80, focus: 'Leadership, influence, boundaries & high trust.' },
+      { arc: 'War of Monarchs', rank: 'MONARCH', min: 81, max: 90, focus: 'Unshakeable emotional resilience through major trials.' },
+      { arc: 'Shadow Sovereign', rank: 'MAX 100', min: 91, max: 100, focus: 'Peak self-mastery across every real-life arena.' },
+    ];
+
+    const RANK_XP = { E: 30, D: 55, C: 90, B: 140, A: 220, S: 350 };
+
+    const STAT_DEFS = [
+      { key: 'STR', label: 'Strength', hint: 'Body & force' },
+      { key: 'VIT', label: 'Vitality', hint: 'Energy & health' },
+      { key: 'AGI', label: 'Agility', hint: 'Speed & habits' },
+      { key: 'INT', label: 'Intelligence', hint: 'Study & strategy' },
+      { key: 'SEN', label: 'Sense', hint: 'Awareness & instinct' },
+    ];
+
+    // Core Real-Life Shadow Companions (Lv 2 -> Lv 11 handcrafted, Lv 12 -> 100 full domain rotation)
+    const CORE_SHADOWS = [
+      {
+        level: 2, name: 'Ashfang', species: 'Wolf', domain: 'Ideas & Creative Blocks',
+        keywords: ['idea', 'hook', 'title', 'video', 'creative', 'brainstorm', 'write', 'stuck', 'content'],
+        hunt: 'Hunt: a video idea with a title and opening hook',
+        situation: 'Blank page, creative block, or needing a sharp idea, title, or opening hook.',
+        steps: [
+          'Name the single person or audience you are speaking to right now.',
+          'Write 3 raw bad ideas in 60 seconds — ban perfection until 3 exist.',
+          'Flip your favorite into a bold curiosity hook or question.'
+        ],
+        mantra: '“Never wait for inspiration — hunt it with motion.”',
+        prompt: 'Ashfang: I need a bold idea, title, and opening hook for [topic/project]. Give me 5 sharp angles.'
+      },
+      {
+        level: 3, name: 'Igris', species: 'Knight', domain: 'Anti-Procrastination & Action',
+        keywords: ['procrastin', 'lazy', 'scroll', 'phone', 'start', 'delay', 'avoid', 'focus', 'work'],
+        hunt: 'Protocol: 5-Minute Breach to kill hesitation',
+        situation: 'Putting off an important task, doomscrolling, or waiting to feel “motivated”.',
+        steps: [
+          'Put your phone in another room or face-down out of reach.',
+          'Define the smallest ugly first action (open file, write 1 line, tie shoes).',
+          'Set a 5-minute timer and refuse to stop until it rings.'
+        ],
+        mantra: '“Motivation follows action. Draw the blade first.”',
+        prompt: 'Igris: I am procrastinating on [task]. Break it into a ruthless 5-minute first strike right now.'
+      },
+      {
+        level: 4, name: 'Iron', species: 'Shieldbearer', domain: 'Stress, Anxiety & Calm',
+        keywords: ['stress', 'anxi', 'panic', 'angry', 'mad', 'overwhelm', 'worry', 'fear', 'calm', 'heart'],
+        hunt: 'Protocol: 4-7-8 Tactical Reset & Threat Triage',
+        situation: 'Feeling stressed, overwhelmed, angry, anxious, or hit with sudden pressure.',
+        steps: [
+          'Drop your shoulders and exhale slowly: inhale 4s, hold 7s, exhale 8s (×3 rounds).',
+          'Separate what you can control today from what you cannot.',
+          'Pick ONE concrete next move you can finish within 15 minutes.'
+        ],
+        mantra: '“A steady shield turns panic back into clarity.”',
+        prompt: 'Iron: I feel stressed/overwhelmed about [situation]. Calm me down and triage my next 3 moves.'
+      },
+      {
+        level: 5, name: 'Tank', species: 'Ice Bear', domain: 'Low Energy & Body Reset',
+        keywords: ['tired', 'energy', 'sleepy', 'workout', 'gym', 'body', 'exhaust', 'skip', 'exercise', 'fatigue'],
+        hunt: 'Protocol: Minimum Effective Body Reset',
+        situation: 'Low physical energy, exhausted mid-day, or tempted to skip your workout completely.',
+        steps: [
+          'Drink one full glass of water right now before deciding anything.',
+          'Do 2 minutes of movement: 10 squats, shoulder rolls, or brisk walk outside.',
+          'If training feels impossible, run a 10-minute minimum set to keep your streak alive.'
+        ],
+        mantra: '“Even a tired hunter protects the streak.”',
+        prompt: 'Tank: My energy is low and I want to skip [workout/task]. Give me a minimum-effective reset plan.'
+      },
+      {
+        level: 6, name: 'Tusk', species: 'Shaman', domain: 'Study, Exams & Hard Learning',
+        keywords: ['study', 'exam', 'learn', 'read', 'confus', 'math', 'code', 'understand', 'test', 'school', 'college'],
+        hunt: 'Protocol: Feynman Breakdown & Active Recall',
+        situation: 'Struggling to understand a hard topic, preparing for an exam, or studying without retention.',
+        steps: [
+          'Close the notes and explain the concept out loud in simple 12-year-old language.',
+          'Circle the exact sentence where your explanation breaks down.',
+          'Drill just that gap for 15 minutes, then test yourself from memory.'
+        ],
+        mantra: '“Knowledge becomes power only when you can summon it without notes.”',
+        prompt: 'Tusk: Teach me [topic] simply using the Feynman method, then quiz me with 5 recall questions.'
+      },
+      {
+        level: 7, name: 'Kaisel', species: 'Wyvern', domain: 'Planning & Too Many Tasks',
+        keywords: ['plan', 'busy', 'schedule', 'time', 'tasks', 'mess', 'priority', 'deadline', 'chaos', 'late'],
+        hunt: 'Protocol: Airspace Sweep — 1 Boss Task',
+        situation: 'Drowning in a long to-do list, missed deadlines, or not knowing what to do first.',
+        steps: [
+          'Dump every floating task out of your head into 5 words or less each.',
+          'Pick ONE Boss task that makes tomorrow dramatically easier if finished today.',
+          'Time-block 45 minutes for it and silence everything else until complete.'
+        ],
+        mantra: '“Rise above the noise. Strike the one target that moves everything.”',
+        prompt: 'Kaisel: Here are all my tasks: [list]. Rank them ruthlessly and give me a simple plan for today.'
+      },
+      {
+        level: 8, name: 'Beru', species: 'Marshal', domain: 'Conflict, Courage & Saying No',
+        keywords: ['conflict', 'fight', 'boss', 'friend', 'family', 'no', 'awkward', 'social', 'talk', 'message', 'respect', 'confidence'],
+        hunt: 'Protocol: Clear-Boundary Conversation Script',
+        situation: 'Difficult conversation, fear of speaking up, conflict, negotiation, or needing to say no.',
+        steps: [
+          'State the fact neutrally without accusation (“When X happens…”).',
+          'Name your boundary or request in one calm sentence — no over-apologizing.',
+          'Pause silently after speaking and let the other person respond.'
+        ],
+        mantra: '“Speak clearly, stand tall, and never trade self-respect for silence.”',
+        prompt: 'Beru: Help me write a calm, firm, respectful script for this tough conversation: [situation].'
+      },
+      {
+        level: 9, name: 'Greed', species: 'Strategist', domain: 'Money & Impulse Control',
+        keywords: ['money', 'buy', 'spend', 'budget', 'save', 'cost', 'debt', 'invest', 'finance', 'shop', 'impulse'],
+        hunt: 'Protocol: 48-Hour Freeze & ROI Reality Check',
+        situation: 'Tempted to impulse-buy, stressed about spending/budget, or weighing a financial move.',
+        steps: [
+          'Pause the purchase for 48 hours — put it on a waiting list, not in the cart.',
+          'Calculate cost in work-hours: how many hours of your life does this item cost?',
+          'Ask: will this raise my skills, health, or freedom 30 days from now?'
+        ],
+        mantra: '“Guard your resources like your life depends on them.”',
+        prompt: 'Greed: I am considering spending/buying [item & cost]. Give me an honest ROI reality check.'
+      },
+      {
+        level: 10, name: 'Jima', species: 'Guardian', domain: 'Night Overthinking & Sleep',
+        keywords: ['sleep', 'night', 'bed', 'overthink', 'insomnia', 'awake', 'thought', 'rest', 'tomorrow'],
+        hunt: 'Protocol: Brain Dump & Shutdown Sequence',
+        situation: 'Racing thoughts at night, replaying mistakes, or unable to fall asleep peacefully.',
+        steps: [
+          'Write down every thought/worry looping in your head on paper to park it till morning.',
+          'Dim screens and take 10 slow nasal breaths extending each exhale.',
+          'Tell yourself: “Tomorrow’s hunter owns tomorrow’s quests. Tonight I recover.”'
+        ],
+        mantra: '“Recovery sharpens the blade for tomorrow’s raid.”',
+        prompt: 'Jima: My mind is racing tonight about [thought]. Help me park it so I can sleep cleanly.'
+      },
+      {
+        level: 11, name: 'Bellion', species: 'Grand Marshal', domain: 'Big Life Decisions & Crossroads',
+        keywords: ['decision', 'choose', 'career', 'job', 'quit', 'future', 'life', 'stuck', 'doubt', 'should', 'direction'],
+        hunt: 'Protocol: 10-10-10 Matrix & Regret Check',
+        situation: 'Facing a major life, career, relationship, or personal crossroads with self-doubt.',
+        steps: [
+          'Write both options plainly and list the worst realistic outcome of each.',
+          'Test each choice across 10 days, 10 months, and 10 years.',
+          'Choose the path your stronger 80-year-old self would respect you for trying.'
+        ],
+        mantra: '“Decide with clarity, commit with honor, adjust with speed.”',
+        prompt: 'Bellion: Help me decide between [Option A] and [Option B] using the 10-10-10 framework.'
+      },
+    ];
+
+    const EXT_DOMAINS = [
+      { prefix: 'Nocturne', species: 'Stalker', domain: 'Deep Debugging & Problem Solving', keywords: ['bug', 'fix', 'error', 'problem', 'stuck'], hunt: 'Protocol: Isolate, Reproduce, Eliminate', situation: 'Facing a stubborn technical, work, or real-life problem with no obvious cause.', steps: ['Shrink the problem down to the smallest repeatable piece.', 'Test one variable at a time instead of guessing three.', 'Write down what you ruled out so you never loop twice.'] },
+      { prefix: 'Obsidian', species: 'Vanguard', domain: 'Habit Recovery After Slip-Ups', keywords: ['slip', 'relapse', 'missed', 'broke', 'habit', 'fail'], hunt: 'Protocol: Never Miss Twice Rule', situation: 'Broke a good streak, missed a day, or feel guilty about slipping up.', steps: ['Drop the guilt spiral — guilt drains the energy needed to restart.', 'Do a tiny 2-minute comeback version of the habit today.', 'Remove one friction point that caused yesterday’s miss.'] },
+      { prefix: 'Eclipse', species: 'Oracle', domain: 'Memory & Exam Recall', keywords: ['memory', 'forget', 'recall', 'remember', 'notes'], hunt: 'Protocol: Spaced Recall Anchor', situation: 'Needing to lock facts, names, speeches, or lessons into long-term memory.', steps: ['Turn the key fact into a vivid mental picture or story.', 'Quiz yourself right now, again tonight, and again in 3 days.', 'Link the new idea to something you already know well.'] },
+      { prefix: 'Cinder', species: 'Sentinel', domain: 'Digital Detox & Doomscroll Break', keywords: ['scroll', 'instagram', 'youtube', 'tiktok', 'screen', 'dopamine'], hunt: 'Protocol: 20-Minute Dopamine Reset', situation: 'Stuck in a screen loop wasting hours on feeds you don’t even enjoy.', steps: ['Close the app immediately — don’t finish “one more video”.', 'Switch phone to grayscale or put it out of sight for 20 minutes.', 'Replace the loop with one real physical action (water, stretch, walk).'] },
+      { prefix: 'Phantom', species: 'Harbinger', domain: 'Public Speaking & Presentations', keywords: ['speech', 'present', 'interview', 'meeting', 'stage', 'nervous'], hunt: 'Protocol: First-30-Seconds Anchor', situation: 'Nervous before an interview, presentation, demo, or speaking in front of others.', steps: ['Memorize ONLY your opening sentence and your closing takeaway.', 'Slow your speaking speed by 15% and pause at the end of key points.', 'Breathe out fully right before you begin — nervousness becomes presence.'] },
+      { prefix: 'Hollow', species: 'Warden', domain: 'Patience & Emotional Control', keywords: ['patient', 'frustrat', 'annoy', 'irritat', 'wait', 'angry'], hunt: 'Protocol: 10-Second Response Gap', situation: 'Feeling triggered, impatient, or about to send a reply you will regret.', steps: ['Do NOT reply or act for at least 10 minutes if heated.', 'Name the real feeling beneath the anger (tired, disrespected, rushed).', 'Choose the response that protects your peace tomorrow.'] },
+      { prefix: 'Dusk', species: 'Lancer', domain: 'Burnout & Recovery Planning', keywords: ['burnout', 'empty', 'numb', 'done', 'drain', 'rest'], hunt: 'Protocol: Unplug & Rebuild Day', situation: 'Feeling chronically drained, cynical, or burned out from pushing too hard.', steps: ['Cut non-essential commitments by 30% for the next 7 days.', 'Prioritize 8 hours sleep, sunlight, and one genuinely fun off-screen hour.', 'Restart only after your baseline energy returns above 6/10.'] },
+      { prefix: 'Void', species: 'Archon', domain: 'Negotiation & Value Asking', keywords: ['salary', 'raise', 'price', 'deal', 'client', 'negotiate'], hunt: 'Protocol: Evidence + Silence Offer', situation: 'Negotiating pay, pricing, deadlines, or a fairer deal.', steps: ['State concrete results or value delivered in bullet points.', 'Make one clear ask with a specific number or date.', 'Hold comfortable silence — do not negotiate against yourself.'] },
+    ];
+
+    // Progressive Overload Core Goal Blueprints (starts newbie-friendly, climbs smoothly to 100!)
+    function calcCoreTarget(id, stage) {
+      const s = Math.max(0, stage);
+      if (id === 'g1') { // Push-Up: 5 -> 100
+        return Math.min(100, s < 6 ? 5 + s : Math.round(10 + (s - 5) * 2.45 + Math.pow(s - 5, 1.08) * 0.18));
+      }
+      if (id === 'g2') { // Sit-Up / Crunch: 6 -> 100
+        return Math.min(100, s < 6 ? 6 + s * 2 : Math.round(16 + (s - 5) * 2.5));
+      }
+      if (id === 'g3') { // Squat: 8 -> 100
+        return Math.min(100, s < 6 ? 8 + s * 2 : Math.round(18 + (s - 5) * 2.5));
+      }
+      if (id === 'g4') { // Arm Curl: 6 -> 36
+        return Math.min(36, s < 6 ? 6 + s : Math.round(11 + (s - 5) * 1.1));
+      }
+      return 10;
+    }
+
+    function getCoreVariation(id, target) {
+      if (id === 'g1') {
+        if (target <= 8) return { name: 'PUSH-UP', note: 'Wall or desk incline (easy newbie form)' };
+        if (target <= 14) return { name: 'PUSH-UP', note: 'Low table / bed incline' };
+        if (target <= 25) return { name: 'PUSH-UP', note: 'Knee push-ups on a soft mat' };
+        if (target <= 45) return { name: 'PUSH-UP', note: 'Mix: first reps full, finish on knees' };
+        return { name: 'PUSH-UP', note: 'Full push-ups (split into small sets)' };
+      }
+      if (id === 'g2') {
+        if (target <= 14) return { name: 'SIT-UP', note: 'Gentle crunches / half sit-ups' };
+        if (target <= 30) return { name: 'SIT-UP', note: 'Bent-knee sit-ups (feet anchored)' };
+        return { name: 'SIT-UP', note: 'Full sit-ups (steady controlled sets)' };
+      }
+      if (id === 'g3') {
+        if (target <= 14) return { name: 'SQUAT', note: 'Chair / box squats (sit & stand)' };
+        if (target <= 30) return { name: 'SQUAT', note: 'Assisted or bodyweight half squats' };
+        return { name: 'SQUAT', note: 'Full bodyweight squats (small sets)' };
+      }
+      if (id === 'g4') {
+        if (target <= 10) return { name: 'ARM-CURL', note: 'Water bottles or light weight (total reps)' };
+        if (target <= 20) return { name: 'DUMBBELL-CURL', note: 'Light dumbbells, slow tempo' };
+        return { name: 'DUMBBELL-CURL', note: 'Steady sets with progressive weight' };
+      }
+      return { name: 'GOAL', note: '' };
+    }
+
+    function getOverloadLabel(stage) {
+      if (stage <= 1) return 'Newbie Base';
+      if (stage <= 4) return 'Foundation Build';
+      if (stage <= 9) return 'Beginner Rising';
+      if (stage <= 17) return 'Intermediate Grind';
+      if (stage <= 28) return 'Hunter Conditioning';
+      if (stage <= 37) return 'Peak Ascent';
+      return '100-Rep Monarch';
+    }
+
+    function buildCoreGoals(stage = 0) {
+      return ['g1', 'g2', 'g3', 'g4'].map(id => {
+        const target = calcCoreTarget(id, stage);
+        const v = getCoreVariation(id, target);
+        const step = target <= 10 ? 1 : target <= 24 ? 2 : target <= 50 ? 5 : 10;
+        return { id, name: v.name, note: v.note, done: 0, target, step, isCore: true };
+      });
+    }
+
+    const DEFAULT_GOALS = buildCoreGoals(0);
+
+    const DEFAULT_QUESTS = [
+      { id: 'xq1', title: '15-min Focused Session', desc: 'Start small. Phone away, move one real-life goal forward.', category: 'side', rank: 'E', xp: 40, completed: false },
+      { id: 'xq2', title: 'Clear One Small Avoided Task', desc: 'Summon Igris for a 5-minute breach — finish just one.', category: 'boss', rank: 'C', xp: 95, completed: false },
+      { id: 'xq3', title: 'Read 5 Pages / Learn 1 Concept', desc: 'Easy daily reps to steadily sharpen INT & SEN.', category: 'side', rank: 'E', xp: 35, completed: false },
+    ];
+
+    function syncCoreGoalTargets(resetDone = false) {
+      const stage = state.overloadStage || 0;
+      state.dailyGoals.forEach(g => {
+        if (g.isCore || ['g1', 'g2', 'g3', 'g4'].includes(g.id)) {
+          const target = calcCoreTarget(g.id, stage);
+          const v = getCoreVariation(g.id, target);
+          g.isCore = true;
+          g.name = v.name;
+          g.note = v.note;
+          g.target = target;
+          g.step = target <= 10 ? 1 : target <= 24 ? 2 : target <= 50 ? 5 : 10;
+          if (resetDone) g.done = 0;
+          else g.done = Math.min(g.done, target);
+        }
+      });
+    }
+
+    function defaultState() {
+      return {
+        hunterName: 'Hunter',
+        dailyArcName: 'Main Character Training Arc',
+        level: 1,
+        xp: 0,
+        totalXp: 0,
+        statPoints: 0,
+        spPerLevel: 3,
+        stats: { STR: 10, VIT: 10, AGI: 10, INT: 10, SEN: 10 },
+        day: 1,
+        overloadStage: 0,
+        overloadPace: 2,
+        dailyClearsCount: 0,
+        questStarted: false,
+        dailyClearedDate: null,
+        dailyGoals: JSON.parse(JSON.stringify(DEFAULT_GOALS)),
+        extraQuests: JSON.parse(JSON.stringify(DEFAULT_QUESTS)),
+        situationsCleared: 0,
+        questsCleared: 0,
+        soundEnabled: true,
+        logs: [
+          { text: 'SYSTEM INITIALIZED — Path to Level 100 unlocked (Newbie Progressive Overload active).', ts: new Date().toISOString() },
+          { text: 'Day 1 starts gentle: 5 Wall Push-Ups, 6 Crunches, 8 Chair Squats, 6 Light Curls.', ts: new Date().toISOString() },
+        ]
+      };
+    }
+
+    // Multi-layer persistence probe (handles sandboxed WebViews where localStorage is blocked/wiped)
+    const storageCaps = detectStorageCaps();
+    function detectStorageCaps() {
+      const caps = { local: false, session: false, hash: false, winName: false };
+      try {
+        localStorage.setItem('__sl_probe__', '1');
+        localStorage.removeItem('__sl_probe__');
+        caps.local = true;
+      } catch {}
+      try {
+        sessionStorage.setItem('__sl_probe__', '1');
+        sessionStorage.removeItem('__sl_probe__');
+        caps.session = true;
+      } catch {}
+      try {
+        if (typeof window.name === 'string') caps.winName = true;
+      } catch {}
+      try {
+        if (window.history && typeof window.history.replaceState === 'function') caps.hash = true;
+      } catch {}
+      return caps;
+    }
+
+    function encodeSaveCode(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return 'SL2:' + btoa(bin);
+    }
+
+    function decodeSaveCode(code) {
+      const clean = String(code || '').trim().replace(/^#sl=/, '');
+      if (clean.startsWith('SL2:')) {
+        const bin = atob(clean.slice(4));
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return JSON.parse(new TextDecoder().decode(bytes));
+      }
+      return JSON.parse(clean);
+    }
+
+    function mergeLoadedState(p) {
+      const merged = Object.assign(defaultState(), p, {
+        stats: Object.assign({ STR: 10, VIT: 10, AGI: 10, INT: 10, SEN: 10 }, p.stats || {})
+      });
+      const hasOldStatic = Array.isArray(p.dailyGoals) && p.overloadStage === undefined &&
+        p.dailyGoals.some(g => g.id === 'g1' && g.target === 100);
+      if (hasOldStatic) {
+        merged.overloadStage = 0;
+        merged.overloadPace = 2;
+        merged.dailyClearsCount = 0;
+        const customGoals = p.dailyGoals.filter(g => !['g1', 'g2', 'g3', 'g4'].includes(g.id));
+        merged.dailyGoals = [...buildCoreGoals(0), ...customGoals];
+      }
+      return merged;
+    }
+
+    let state = loadState();
+    let currentTab = 'quest';
+    let qFilter = 'all';
+    let sFilter = 'unlocked';
+    let activeShadowModal = null;
+    let pendingConfirm = null;
+
+    function loadState() {
+      // 1) localStorage
+      if (storageCaps.local) {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return mergeLoadedState(JSON.parse(raw));
+        } catch {}
+      }
+      // 2) URL #sl= hash
+      try {
+        if (window.location && window.location.hash && window.location.hash.startsWith('#sl=')) {
+          const parsed = decodeSaveCode(decodeURIComponent(window.location.hash));
+          if (parsed && typeof parsed.level === 'number') return mergeLoadedState(parsed);
+        }
+      } catch {}
+      // 3) window.name
+      if (storageCaps.winName) {
+        try {
+          if (window.name && window.name.startsWith('SL_SAVE_V2:')) {
+            return mergeLoadedState(JSON.parse(window.name.slice(11)));
+          }
+        } catch {}
+      }
+      // 4) sessionStorage
+      if (storageCaps.session) {
+        try {
+          const raw = sessionStorage.getItem(STORAGE_KEY);
+          if (raw) return mergeLoadedState(JSON.parse(raw));
+        } catch {}
+      }
+      return defaultState();
+    }
+
+    function persist() {
+      const json = JSON.stringify(state);
+      if (storageCaps.local) {
+        try { localStorage.setItem(STORAGE_KEY, json); } catch {}
+      }
+      if (storageCaps.session) {
+        try { sessionStorage.setItem(STORAGE_KEY, json); } catch {}
+      }
+      if (storageCaps.winName) {
+        try { window.name = 'SL_SAVE_V2:' + json; } catch {}
+      }
+      if (!storageCaps.local && storageCaps.hash) {
+        try {
+          const encoded = encodeURIComponent(encodeSaveCode(state));
+          if (encoded.length < 18000) {
+            window.history.replaceState(null, '', '#sl=' + encoded);
+          }
+        } catch {}
+      }
+    }
+
+    // ==================== LEVEL 1 -> 100 MATH ====================
+    function xpRequiredForLevel(level) {
+      if (level >= MAX_LEVEL) return 0;
+      return Math.round(60 + (level - 1) * 24 + Math.pow(level - 1, 1.32) * 3);
+    }
+
+    function getArcForLevel(level) {
+      return LEVEL_ARCS.find(a => level >= a.min && level <= a.max) || LEVEL_ARCS[LEVEL_ARCS.length - 1];
+    }
+
+    function getShadowByLevel(lvl) {
+      if (lvl < 2 || lvl > MAX_LEVEL) return null;
+      const core = CORE_SHADOWS.find(s => s.level === lvl);
+      if (core) return { ...core };
+      const idx = lvl - 12;
+      const tpl = EXT_DOMAINS[idx % EXT_DOMAINS.length];
+      const num = Math.floor(idx / EXT_DOMAINS.length) + 1;
+      const grades = ['Knight', 'Elite Knight', 'Commander', 'Marshal', 'Grand Marshal'];
+      const grade = grades[Math.min(grades.length - 1, Math.floor((lvl - 12) / 20))];
+      return {
+        level: lvl,
+        name: num > 1 ? `${tpl.prefix} ${tpl.species} ${num}` : `${tpl.prefix} ${tpl.species}`,
+        species: grade,
+        domain: tpl.domain,
+        keywords: tpl.keywords,
+        hunt: tpl.hunt,
+        situation: tpl.situation,
+        steps: tpl.steps,
+        mantra: `“A Level ${lvl} shadow bows to your discipline in ${tpl.domain.toLowerCase()}.”`,
+        prompt: `${tpl.prefix} ${tpl.species}: Help me handle this real-life situation (${tpl.domain}): [describe]. Give me a clear step-by-step plan.`
+      };
+    }
+
+    function getUnlockedShadows() {
+      const list = [];
+      for (let l = 2; l <= Math.min(state.level, MAX_LEVEL); l++) {
+        list.push(getShadowByLevel(l));
+      }
+      return list;
+    }
+
+    function todayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function addLog(text) {
+      state.logs.unshift({ text, ts: new Date().toISOString() });
+      if (state.logs.length > 60) state.logs.length = 60;
+    }
+
+    function toast(msg, kind = 'cyan') {
+      const stack = document.getElementById('toast-stack');
+      const el = document.createElement('div');
+      const border = kind === 'ok' ? 'border-emerald-400' : kind === 'warn' ? 'border-amber-400' : 'border-cyan-300';
+      el.className = `pointer-events-auto anim-pop bg-[#061830]/95 border border-l-4 ${border} rounded-lg px-3.5 py-2.5 text-xs font-mono text-white shadow-[0_0_20px_rgba(0,180,255,0.3)]`;
+      el.textContent = msg;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+        el.style.opacity = '0';
+        el.style.transform = 'translateX(12px)';
+        setTimeout(() => el.remove(), 260);
+      }, 2600);
+    }
+
+    // ==================== AUDIO ====================
+    let audioCtx = null;
+    function chime(kind) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const freqs = kind === 'lvl' ? [392, 523.25, 659.25, 880] : kind === 'tap' ? [680] : [523.25, 783.99];
+        freqs.forEach((f, i) => {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(f, now + i * 0.07);
+          g.gain.setValueAtTime(0.06, now + i * 0.07);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.32);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(now + i * 0.07); o.stop(now + i * 0.07 + 0.32);
+        });
+      } catch {}
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      persist();
+      renderTop();
+      toast(state.soundEnabled ? 'System chimes ON' : 'System chimes MUTED');
+    }
+
+    // ==================== XP & LEVEL UP ====================
+    function grantXp(amount, label = 'Quest') {
+      const oldLvl = state.level;
+      state.totalXp += amount;
+      if (state.level < MAX_LEVEL) {
+        state.xp += amount;
+      }
+
+      let spEarned = 0;
+      const extracted = [];
+
+      while (state.level < MAX_LEVEL && state.xp >= xpRequiredForLevel(state.level)) {
+        state.xp -= xpRequiredForLevel(state.level);
+        state.level += 1;
+        const sp = Math.max(1, Number(state.spPerLevel) || 3);
+        state.statPoints += sp;
+        spEarned += sp;
+        const sh = getShadowByLevel(state.level);
+        if (sh) extracted.push(sh);
+        addLog(`LEVEL UP → LVL ${state.level}! +${sp} SP & ARISE: ${sh ? sh.name : 'Sovereign Power'}.`);
+      }
+
+      if (state.level >= MAX_LEVEL) state.xp = 0;
+
+      if (extracted.length > 0 || state.level > oldLvl) {
+        chime('lvl');
+        openLevelUpModal(oldLvl, state.level, spEarned, extracted);
+      } else {
+        chime('ok');
+        toast(`+${amount} XP — ${label}`, 'ok');
+      }
+
+      persist();
+      renderAll();
+    }
+
+    // ==================== DAILY QUEST ACTIONS ====================
+    function tapGoal(id) {
+      const g = state.dailyGoals.find(x => x.id === id);
+      if (!g) return;
+      state.questStarted = true;
+      if (g.done >= g.target) {
+        g.done = 0;
+      } else {
+        g.done = Math.min(g.target, g.done + (g.step || 1));
+      }
+      chime('tap');
+      checkDailyGoalAutoStatus();
+      persist();
+      renderQuestTab();
+      renderTop();
+    }
+
+    function maxGoal(id) {
+      const g = state.dailyGoals.find(x => x.id === id);
+      if (!g || g.done >= g.target) return;
+      state.questStarted = true;
+      g.done = g.target;
+      chime('tap');
+      checkDailyGoalAutoStatus();
+      persist();
+      renderQuestTab();
+      renderTop();
+    }
+
+    function deleteGoal(id) {
+      if (state.dailyGoals.length <= 1) {
+        toast('Keep at least 1 daily goal', 'warn');
+        return;
+      }
+      state.dailyGoals = state.dailyGoals.filter(g => g.id !== id);
+      persist();
+      renderQuestTab();
+    }
+
+    function checkDailyGoalAutoStatus() {
+      const allDone = state.dailyGoals.length > 0 && state.dailyGoals.every(g => g.done >= g.target);
+      if (allDone && state.dailyClearedDate !== todayKey()) {
+        toast('All goals hit! Tap “Claim Daily Reward”!', 'ok');
+      }
+    }
+
+    function handleMainQuestCTA() {
+      const today = todayKey();
+      const allDone = state.dailyGoals.length > 0 && state.dailyGoals.every(g => g.done >= g.target);
+
+      if (state.dailyClearedDate === today) {
+        toast('Daily Quest already cleared today! Tap “New Day” for next cycle.', 'cyan');
+        return;
+      }
+
+      if (!state.questStarted) {
+        state.questStarted = true;
+        addLog(`Started Daily Quest (Day ${state.day}).`);
+        toast('Quest Started! Tap each goal to log progress.');
+        chime('ok');
+        persist();
+        renderQuestTab();
+        return;
+      }
+
+      // If started, mark all complete & grant Daily Reward XP
+      if (!allDone) {
+        state.dailyGoals.forEach(g => { g.done = g.target; });
+      }
+      state.dailyClearedDate = today;
+      state.questsCleared += 1;
+      state.dailyClearsCount = (state.dailyClearsCount || 0) + 1;
+      const dailyXp = 75 + Math.floor(state.level * 1.5);
+      addLog(`Cleared Daily Quest (Day ${state.day}, Stage ${(state.overloadStage || 0) + 1}) for +${dailyXp} XP.`);
+
+      // Check automatic Progressive Overload bump
+      const pace = Number(state.overloadPace ?? 2);
+      if (pace > 0 && state.dailyClearsCount % pace === 0 && (state.overloadStage || 0) < 39) {
+        state.overloadStage = (state.overloadStage || 0) + 1;
+        addLog(`PROGRESSIVE OVERLOAD! Advanced to Stage ${state.overloadStage + 1} (${getOverloadLabel(state.overloadStage)}).`);
+        setTimeout(() => toast(`PROGRESSIVE OVERLOAD → Stage ${state.overloadStage + 1}! Next day adds a few reps.`, 'cyan'), 500);
+      }
+
+      grantXp(dailyXp, `Daily Quest Day ${state.day}`);
+    }
+
+    function adjustOverloadStage(delta) {
+      const next = Math.max(0, Math.min(39, (state.overloadStage || 0) + delta));
+      if (next === (state.overloadStage || 0)) return;
+      state.overloadStage = next;
+      syncCoreGoalTargets(false);
+      chime('tap');
+      addLog(`Adjusted Overload Stage to ${next + 1} (${getOverloadLabel(next)}).`);
+      toast(`Overload Stage ${next + 1} — ${getOverloadLabel(next)}`);
+      persist();
+      renderQuestTab();
+    }
+
+    function resetDailyTraining() {
+      if (state.dailyClearedDate === todayKey()) {
+        state.day += 1;
+      }
+      state.dailyClearedDate = null;
+      state.questStarted = false;
+      syncCoreGoalTargets(true);
+      state.dailyGoals.forEach(g => { g.done = 0; });
+      addLog(`Daily Quest reset for Day ${state.day} (Stage ${(state.overloadStage || 0) + 1}).`);
+      toast(`Day ${state.day} ready — Stage ${(state.overloadStage || 0) + 1}!`);
+      persist();
+      renderAll();
+    }
+
+    // ==================== EXTRA QUESTS ====================
+    function setQuestFilter(f) {
+      qFilter = f;
+      renderExtraQuests();
+    }
+
+    function completeExtraQuest(id) {
+      const q = state.extraQuests.find(x => x.id === id);
+      if (!q || q.completed) return;
+      q.completed = true;
+      state.questsCleared += 1;
+      addLog(`Cleared [${q.rank}-Rank] "${q.title}" (+${q.xp} XP).`);
+      grantXp(q.xp, q.title);
+    }
+
+    function deleteExtraQuest(id) {
+      state.extraQuests = state.extraQuests.filter(x => x.id !== id);
+      persist();
+      renderExtraQuests();
+    }
+
+    function reopenExtraQuest(id) {
+      const q = state.extraQuests.find(x => x.id === id);
+      if (!q) return;
+      q.completed = false;
+      persist();
+      renderExtraQuests();
+    }
+
+    function openNewQuestModal() {
+      document.getElementById('nq-title').value = '';
+      document.getElementById('nq-desc').value = '';
+      suggestXp();
+      openModal('quest-modal');
+      setTimeout(() => document.getElementById('nq-title').focus(), 60);
+    }
+
+    function suggestXp() {
+      const r = document.getElementById('nq-rank').value;
+      document.getElementById('nq-xp').value = RANK_XP[r] || 55;
+    }
+
+    function submitNewQuest(e) {
+      e.preventDefault();
+      const title = document.getElementById('nq-title').value.trim();
+      if (!title) return;
+      state.extraQuests.unshift({
+        id: 'xq-' + Date.now(),
+        title,
+        desc: document.getElementById('nq-desc').value.trim(),
+        category: document.getElementById('nq-cat').value,
+        rank: document.getElementById('nq-rank').value,
+        xp: Math.max(5, Number(document.getElementById('nq-xp').value) || 55),
+        completed: false,
+      });
+      addLog(`Added new quest "${title}".`);
+      toast('Quest registered!');
+      closeModal('quest-modal');
+      persist();
+      renderExtraQuests();
+    }
+
+    function openAddGoalModal() {
+      document.getElementById('ng-name').value = '';
+      openModal('goal-modal');
+      setTimeout(() => document.getElementById('ng-name').focus(), 60);
+    }
+
+    function submitNewGoal(e) {
+      e.preventDefault();
+      const name = document.getElementById('ng-name').value.trim().toUpperCase();
+      if (!name) return;
+      state.dailyGoals.push({
+        id: 'g-' + Date.now(),
+        name,
+        done: 0,
+        target: Math.max(1, Number(document.getElementById('ng-target').value) || 20),
+        step: Math.max(1, Number(document.getElementById('ng-step').value) || 5),
+      });
+      closeModal('goal-modal');
+      persist();
+      renderQuestTab();
+      toast(`Added goal: ${name}`);
+    }
+
+    // ==================== STATS ====================
+    function addStat(key) {
+      if (state.statPoints <= 0) return;
+      state.stats[key] += 1;
+      state.statPoints -= 1;
+      chime('tap');
+      addLog(`Allocated +1 to ${key} (${state.stats[key]}).`);
+      persist();
+      renderAll();
+    }
+
+    function respecStats() {
+      let refunded = 0;
+      STAT_DEFS.forEach(d => {
+        refunded += Math.max(0, state.stats[d.key] - 10);
+        state.stats[d.key] = 10;
+      });
+      state.statPoints += refunded;
+      addLog(`Respecced stats (+${refunded} SP refunded).`);
+      toast(`Refunded ${refunded} stat points`);
+      persist();
+      renderAll();
+    }
+
+    // ==================== REAL-LIFE SHADOW ARMY ====================
+    function setShadowFilter(f) {
+      sFilter = f;
+      renderShadowsTab();
+    }
+
+    function findBestShadowForText(text) {
+      const q = (text || '').trim().toLowerCase();
+      if (!q) return null;
+      let best = null;
+      let bestScore = 0;
+      for (let lvl = 2; lvl <= MAX_LEVEL; lvl++) {
+        const s = getShadowByLevel(lvl);
+        let score = 0;
+        if (s.name.toLowerCase().includes(q)) score += 10;
+        if (s.domain.toLowerCase().includes(q)) score += 4;
+        if (s.situation.toLowerCase().includes(q)) score += 2;
+        s.keywords.forEach(k => { if (q.includes(k)) score += 3; });
+        if (lvl <= state.level && score > 0) score += 1.5; // prefer unlocked shadows
+        if (score > bestScore) {
+          bestScore = score;
+          best = s;
+        }
+      }
+      return best || getShadowByLevel(Math.min(Math.max(2, state.level), 11));
+    }
+
+    function renderSituationMatch() {
+      const q = document.getElementById('situation-input').value.trim();
+      const box = document.getElementById('situation-match-box');
+      if (!q) {
+        box.classList.add('hidden');
+        return;
+      }
+      const match = findBestShadowForText(q);
+      const unlocked = match.level <= state.level;
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div>
+            <div class="text-cyan-200 font-mono font-bold">${escapeHtml(match.name)} <span class="text-sky-300/75 font-normal">(${escapeHtml(match.species)} · Lv.${match.level})</span></div>
+            <div class="text-sky-100/90 mt-0.5">${escapeHtml(match.domain)} — ${unlocked ? '<span class="text-emerald-300 font-mono">READY</span>' : `<span class="text-amber-300 font-mono">Unlocks Lv.${match.level} (preview available)</span>`}</div>
+          </div>
+          <button onclick="openShadowModal(${match.level})" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-950 font-bold cursor-pointer">Open Protocol</button>
+        </div>`;
+    }
+
+    function summonMatchedShadow() {
+      const q = document.getElementById('situation-input').value.trim();
+      const match = findBestShadowForText(q || 'procrastinating');
+      openShadowModal(match.level);
+    }
+
+    function quickSituation(text) {
+      document.getElementById('situation-input').value = text;
+      renderSituationMatch();
+      summonMatchedShadow();
+    }
+
+    function openShadowModal(level) {
+      const s = getShadowByLevel(level);
+      if (!s) return;
+      activeShadowModal = s;
+      const unlocked = s.level <= state.level;
+      document.getElementById('sm-subtitle').textContent = unlocked ? 'SHADOW SUMMONED' : `PREVIEW · UNLOCKS AT LVL ${s.level}`;
+      document.getElementById('sm-name').textContent = s.name;
+      document.getElementById('sm-domain').textContent = `${s.species} · ${s.domain}`;
+      document.getElementById('sm-situation').textContent = s.situation;
+      document.getElementById('sm-mantra').textContent = s.mantra;
+      document.getElementById('sm-prompt').textContent = s.prompt;
+
+      document.getElementById('sm-steps').innerHTML = s.steps.map((st, idx) => `
+        <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-[#041226]/90 border border-sky-400/25 cursor-pointer text-xs text-sky-100">
+          <input type="checkbox" class="mt-0.5 accent-cyan-400" />
+          <span><strong class="font-mono text-cyan-300 mr-1">${idx + 1}.</strong>${escapeHtml(st)}</span>
+        </label>`).join('');
+
+      document.getElementById('sm-clear-btn').textContent = unlocked ? 'Situation Cleared (+25 XP)' : 'Use & Mark Cleared (+25 XP)';
+      openModal('shadow-modal');
+    }
+
+    function copyShadowPrompt() {
+      if (!activeShadowModal) return;
+      const txt = activeShadowModal.prompt;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => toast('Shadow command copied! Paste in chat.', 'ok')).catch(() => toast('Copy failed — select text manually', 'warn'));
+      } else {
+        toast('Command ready — select text to copy', 'cyan');
+      }
+    }
+
+    function completeSituationWithShadow() {
+      if (!activeShadowModal) return;
+      const name = activeShadowModal.name;
+      state.situationsCleared += 1;
+      closeModal('shadow-modal');
+      addLog(`Summoned ${name} and cleared a real-life situation (+25 XP).`);
+      grantXp(25, `${name} Situation Cleared`);
+    }
+
+    // ==================== MODALS & CONFIG ====================
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.add('is-open');
+      m.scrollTop = 0;
+      if (document.body && document.body.style) document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.remove('is-open');
+      const anyOpen = document.querySelectorAll('.sys-modal-overlay.is-open').length > 0;
+      if (!anyOpen && document.body && document.body.style) document.body.style.overflow = '';
+    }
+
+    function dismissStorageWarn() {
+      const el = document.getElementById('storage-warn-banner');
+      if (el) el.classList.add('hidden');
+    }
+
+    function renderStorageDiagnostics() {
+      const badge = document.getElementById('cfg-storage-badge');
+      const desc = document.getElementById('cfg-storage-desc');
+      const warn = document.getElementById('storage-warn-banner');
+      if (!badge || !desc) return;
+      if (storageCaps.local) {
+        badge.textContent = 'AUTO-SAVE ACTIVE';
+        badge.className = 'font-mono font-bold text-emerald-300';
+        desc.textContent = 'Saving automatically to browser localStorage. Tip: preview viewers may still clear storage when closed — keep a Save Code or JSON backup too.';
+        if (warn) warn.classList.add('hidden');
+      } else {
+        badge.textContent = 'SANDBOXED VIEWER';
+        badge.className = 'font-mono font-bold text-amber-300';
+        desc.textContent = 'This viewer blocks permanent localStorage. Use Copy/Load Save Code below, or download the HTML file and open it in Chrome/Safari for permanent auto-save.';
+        if (warn) warn.classList.remove('hidden');
+      }
+    }
+
+    function copySaveCode() {
+      const box = document.getElementById('cfg-save-code');
+      const code = encodeSaveCode(state);
+      if (box) {
+        box.value = code;
+        try { box.select(); box.setSelectionRange(0, code.length); } catch {}
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code)
+          .then(() => toast('Save Code copied! Store it in Notes.', 'ok'))
+          .catch(() => toast('Code generated — copy it from the box!', 'cyan'));
+      } else {
+        toast('Code generated — select & copy from the box!', 'cyan');
+      }
+    }
+
+    function loadSaveCode() {
+      const box = document.getElementById('cfg-save-code');
+      const raw = box ? box.value.trim() : '';
+      if (!raw) {
+        toast('Paste a Save Code first', 'warn');
+        return;
+      }
+      try {
+        const parsed = decodeSaveCode(raw);
+        if (!parsed || typeof parsed.level !== 'number') throw new Error('Invalid');
+        state = mergeLoadedState(parsed);
+        persist();
+        renderAll();
+        closeModal('settings-modal');
+        toast(`Loaded LVL ${state.level} (Day ${state.day})!`, 'ok');
+      } catch {
+        toast('Invalid Save Code — check paste', 'warn');
+      }
+    }
+
+    function openLevelUpModal(oldLvl, newLvl, sp, shadows) {
+      document.getElementById('lu-old').textContent = oldLvl;
+      document.getElementById('lu-new').textContent = newLvl;
+      document.getElementById('lu-sp').textContent = sp;
+      document.getElementById('lu-sh-cnt').textContent = shadows.length;
+      document.getElementById('lu-sh-list').innerHTML = shadows.map(s => `
+        <div class="p-3 rounded-xl bg-[#041226]/95 border border-cyan-400/50 text-left">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-white text-sm">${escapeHtml(s.name)} <span class="text-xs font-mono text-sky-300/80">${escapeHtml(s.species)}</span></span>
+            <span class="text-[11px] font-mono text-cyan-300">LVL ${s.level}</span>
+          </div>
+          <div class="text-xs text-sky-200/85 mt-0.5">${escapeHtml(s.domain)}</div>
+          <div class="text-[11px] text-sky-300/75 mt-1">${escapeHtml(s.hunt)}</div>
+        </div>`).join('');
+      openModal('levelup-modal');
+    }
+
+    function closeLevelUp(tab) {
+      closeModal('levelup-modal');
+      if (tab) switchTab(tab);
+    }
+
+    function openSettingsModal() {
+      renderStorageDiagnostics();
+      document.getElementById('cfg-name').value = state.hunterName;
+      document.getElementById('cfg-arc').value = state.dailyArcName;
+      document.getElementById('cfg-sp').value = state.spPerLevel;
+      document.getElementById('cfg-ov-pace').value = String(state.overloadPace ?? 2);
+      const codeBox = document.getElementById('cfg-save-code');
+      if (codeBox) codeBox.value = encodeSaveCode(state);
+      document.getElementById('cfg-log-list').innerHTML = state.logs.slice(0, 20).map(l => `
+        <div class="p-2 rounded bg-[#041226] border border-sky-400/20 text-sky-200/90">${escapeHtml(l.text)}</div>
+      `).join('');
+      openModal('settings-modal');
+    }
+
+    function saveConfig() {
+      state.hunterName = document.getElementById('cfg-name').value.trim() || 'Hunter';
+      state.dailyArcName = document.getElementById('cfg-arc').value.trim() || 'Main Character Training Arc';
+      state.spPerLevel = Math.max(1, Math.min(15, Number(document.getElementById('cfg-sp').value) || 3));
+      state.overloadPace = Number(document.getElementById('cfg-ov-pace').value);
+      persist();
+      renderAll();
+      closeModal('settings-modal');
+      toast('System config saved!', 'ok');
+    }
+
+    function exportSave() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `solo-leveling-v2-lv${state.level}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast('Backup exported!', 'ok');
+    }
+
+    function importSave(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const parsed = JSON.parse(String(r.result));
+          if (typeof parsed.level !== 'number') throw new Error();
+          state = Object.assign(defaultState(), parsed);
+          persist();
+          renderAll();
+          closeModal('settings-modal');
+          toast(`Save loaded: LVL ${state.level}`, 'ok');
+        } catch {
+          toast('Invalid save file', 'warn');
+        }
+      };
+      r.readAsText(file);
+      e.target.value = '';
+    }
+
+    function requestConfirm(kind) {
+      pendingConfirm = kind;
+      if (kind === 'respec') {
+        document.getElementById('confirm-title').textContent = 'Reset Stat Points?';
+        document.getElementById('confirm-msg').textContent = 'All allocated points above 10 will be refunded to redistribute.';
+      } else {
+        document.getElementById('confirm-title').textContent = 'Reset System?';
+        document.getElementById('confirm-msg').textContent = 'Everything resets back to Level 1, Day 1 with 0 shadows.';
+      }
+      openModal('confirm-modal');
+    }
+
+    function execConfirm() {
+      if (pendingConfirm === 'respec') respecStats();
+      if (pendingConfirm === 'reset-all') {
+        state = defaultState();
+        persist();
+        renderAll();
+        closeModal('settings-modal');
+        toast('System reset to LVL 1');
+      }
+      closeModal('confirm-modal');
+      pendingConfirm = null;
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('panel-' + tab).classList.remove('hidden');
+
+      document.querySelectorAll('.dock-btn').forEach(btn => {
+        const active = btn.dataset.nav === tab;
+        btn.classList.toggle('text-cyan-300', active);
+        btn.classList.toggle('text-sky-200/45', !active);
+      });
+
+      if (tab === 'stats') renderRadar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== RENDERERS ====================
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderTop() {
+      const arc = getArcForLevel(state.level);
+      document.getElementById('top-hunter-name').textContent = state.hunterName;
+      document.getElementById('top-rank-pill').textContent = arc.rank;
+      const spPill = document.getElementById('top-sp-pill');
+      spPill.classList.toggle('hidden', state.statPoints <= 0);
+      document.getElementById('top-sp-count').textContent = state.statPoints;
+      document.getElementById('dock-sp-dot').classList.toggle('hidden', state.statPoints <= 0);
+      document.getElementById('snd-on').classList.toggle('hidden', !state.soundEnabled);
+      document.getElementById('snd-off').classList.toggle('hidden', state.soundEnabled);
+    }
+
+    function renderQuestTab() {
+      const arc = getArcForLevel(state.level);
+      const req = xpRequiredForLevel(state.level);
+      const pct = state.level >= MAX_LEVEL ? 100 : Math.min(100, Math.round((state.xp / req) * 100));
+
+      document.getElementById('plate-arc').textContent = arc.arc;
+      document.getElementById('plate-level').textContent = state.level;
+      document.getElementById('plate-day').textContent = state.day;
+      document.getElementById('plate-xp').textContent = state.level >= MAX_LEVEL ? 'MAX' : state.xp.toLocaleString();
+      document.getElementById('plate-xp-next').textContent = state.level >= MAX_LEVEL ? '100' : req.toLocaleString();
+      document.getElementById('plate-xp-pct').textContent = pct + '%';
+      document.getElementById('plate-xp-bar').style.width = pct + '%';
+      document.getElementById('daily-arc-name').textContent = state.dailyArcName;
+
+      // Flanking mini notification chips
+      const unlocked = getUnlockedShadows();
+      const nextSh = getShadowByLevel(state.level + 1);
+      document.getElementById('mini-notif-left').innerHTML = state.logs.slice(0, 3).map(l => `<div class="truncate">${escapeHtml(l.text.slice(0, 22))}</div>`).join('');
+      document.getElementById('mini-notif-right').innerHTML = `
+        <div>${unlocked.length} / 99 Shadows</div>
+        <div class="truncate">${nextSh ? `Next: ${escapeHtml(nextSh.name)} (Lv.${nextSh.level})` : 'All Shadows Unlocked!'}</div>`;
+
+      // Progressive Overload Stage banner
+      const ovStage = state.overloadStage || 0;
+      const ovPace = Number(state.overloadPace ?? 2);
+      document.getElementById('ov-stage-num').textContent = ovStage + 1;
+      document.getElementById('ov-stage-label').textContent = getOverloadLabel(ovStage);
+      if (ovStage >= 39) {
+        document.getElementById('ov-stage-next').textContent = 'Max stage reached — 100-Rep Monarch!';
+      } else if (ovPace === 0) {
+        document.getElementById('ov-stage-next').textContent = 'Manual mode · Tap − / + to adjust reps';
+      } else {
+        const rem = ovPace - ((state.dailyClearsCount || 0) % ovPace);
+        document.getElementById('ov-stage-next').textContent = `Next rep bump after ${rem} more clear${rem === 1 ? '' : 's'}`;
+      }
+
+      // Daily Goals Checklist
+      document.getElementById('daily-goals-list').innerHTML = state.dailyGoals.map(g => {
+        const done = g.done >= g.target;
+        return `
+        <div class="flex items-center justify-between gap-2 py-1.5 border-b border-sky-200/15 last:border-0">
+          <button onclick="tapGoal('${g.id}')" class="flex-1 text-left flex items-center justify-between gap-2 cursor-pointer group min-w-0">
+            <div class="min-w-0">
+              <div class="text-sm font-semibold tracking-wide ${done ? 'text-cyan-200 line-through opacity-80' : 'text-white group-hover:text-cyan-200'}">${escapeHtml(g.name)}</div>
+              ${g.note ? `<div class="text-[11px] text-sky-200/70 truncate">${escapeHtml(g.note)}</div>` : ''}
+            </div>
+            <span class="font-mono text-sm tabular-nums shrink-0 ${done ? 'text-emerald-300 font-bold' : 'text-sky-100'}">[${g.done}/${g.target}]</span>
+          </button>
+          <button onclick="maxGoal('${g.id}')" title="Mark Complete" class="text-[11px] font-mono px-1.5 py-0.5 rounded bg-sky-400/20 hover:bg-sky-400/40 text-cyan-100 cursor-pointer shrink-0">✓</button>
+          <button onclick="deleteGoal('${g.id}')" title="Remove Goal" class="text-[11px] text-sky-200/50 hover:text-rose-300 cursor-pointer px-0.5 shrink-0">✕</button>
+        </div>`;
+      }).join('');
+
+      // Main CTA text
+      const cta = document.getElementById('main-quest-cta');
+      const cleared = state.dailyClearedDate === todayKey();
+      const allDone = state.dailyGoals.length > 0 && state.dailyGoals.every(g => g.done >= g.target);
+      if (cleared) {
+        cta.textContent = 'Daily Quest Cleared ✓';
+        cta.className = 'w-full sm:w-auto sm:min-w-[260px] py-3 px-8 rounded-full bg-emerald-400 text-slate-950 font-bold text-sm tracking-wide shadow-[0_0_24px_rgba(52,211,153,0.45)] cursor-pointer';
+      } else if (state.questStarted && allDone) {
+        cta.textContent = `Claim Daily Reward (+${75 + Math.floor(state.level * 1.5)} XP)`;
+        cta.className = 'w-full sm:w-auto sm:min-w-[260px] py-3 px-8 rounded-full bg-cyan-300 hover:bg-cyan-200 text-slate-950 font-extrabold text-sm tracking-wide shadow-[0_0_28px_rgba(34,211,238,0.65)] cursor-pointer';
+      } else if (state.questStarted) {
+        cta.textContent = 'Complete Quest';
+        cta.className = 'w-full sm:w-auto sm:min-w-[260px] py-3 px-8 rounded-full bg-slate-100 hover:bg-white text-slate-950 font-bold text-sm tracking-wide shadow-[0_0_24px_rgba(56,189,248,0.45)] cursor-pointer';
+      } else {
+        cta.textContent = 'Start Quest';
+        cta.className = 'w-full sm:w-auto sm:min-w-[260px] py-3 px-8 rounded-full bg-slate-100 hover:bg-white text-slate-950 font-bold text-sm tracking-wide shadow-[0_0_24px_rgba(56,189,248,0.45)] cursor-pointer';
+      }
+
+      renderExtraQuests();
+    }
+
+    function renderExtraQuests() {
+      document.querySelectorAll('.qf-btn').forEach(b => {
+        const active = b.dataset.qfilter === qFilter;
+        b.className = `qf-btn px-3 py-1.5 rounded-md text-xs font-mono cursor-pointer transition-colors ${active ? 'bg-cyan-400/25 border border-cyan-300 text-white font-bold' : 'bg-[#061830]/75 border border-sky-400/25 text-sky-200/75 hover:border-sky-300/60'}`;
+      });
+      const list = state.extraQuests.filter(q => {
+        if (qFilter === 'active') return !q.completed;
+        if (qFilter === 'done') return q.completed;
+        if (qFilter === 'side' || qFilter === 'boss') return q.category === qFilter;
+        return true;
+      });
+      const el = document.getElementById('extra-quest-list');
+      if (list.length === 0) {
+        el.innerHTML = `<div class="sm:col-span-2 holo-card rounded-xl p-6 text-center text-xs font-mono text-sky-200/70">No quests in this view. Tap “+ New Quest” to add one!</div>`;
+        return;
+      }
+      el.innerHTML = list.map(q => `
+        <div class="holo-card rounded-xl p-4 flex flex-col justify-between gap-3 ${q.completed ? 'opacity-65' : ''}">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5 text-[11px] font-mono mb-1">
+                <span class="${q.category === 'boss' ? 'text-rose-300' : 'text-cyan-300'} font-bold">[${q.category === 'boss' ? 'BOSS' : 'SIDE'}]</span>
+                <span class="px-1.5 py-0.5 rounded bg-sky-400/15 border border-sky-400/30 text-sky-100">${q.rank}-RANK</span>
+              </div>
+              <div class="text-sm font-bold text-white ${q.completed ? 'line-through' : ''}">${escapeHtml(q.title)}</div>
+              ${q.desc ? `<p class="text-xs text-sky-200/75 mt-1">${escapeHtml(q.desc)}</p>` : ''}
+            </div>
+            <button onclick="deleteExtraQuest('${q.id}')" class="text-sky-300/50 hover:text-rose-300 text-xs cursor-pointer">✕</button>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-sky-400/15">
+            <span class="text-xs font-mono font-bold text-cyan-300">+${q.xp} XP</span>
+            ${q.completed
+              ? `<button onclick="reopenExtraQuest('${q.id}')" class="px-3 py-1 rounded-lg bg-[#041226] border border-sky-400/35 text-xs font-mono text-sky-200 cursor-pointer">Redo</button>`
+              : `<button onclick="completeExtraQuest('${q.id}')" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-white text-slate-950 text-xs font-bold cursor-pointer">Complete</button>`
+            }
+          </div>
+        </div>`).join('');
+    }
+
+    function renderPathTab() {
+      document.getElementById('path-cur-lvl').textContent = state.level;
+      document.getElementById('path-total-xp').textContent = state.totalXp.toLocaleString();
+      document.getElementById('path-bar').style.width = Math.max(2, state.level) + '%';
+      document.getElementById('path-sp-rate').textContent = '+' + state.spPerLevel;
+      const req = xpRequiredForLevel(state.level);
+      document.getElementById('path-xp-left').textContent = state.level >= MAX_LEVEL ? '0' : Math.max(0, req - state.xp).toLocaleString();
+      document.getElementById('path-shadows-count').textContent = getUnlockedShadows().length;
+      document.getElementById('path-quests-done').textContent = state.questsCleared + state.situationsCleared;
+
+      document.getElementById('path-arcs-list').innerHTML = LEVEL_ARCS.map(a => {
+        const isCurrent = state.level >= a.min && state.level <= a.max;
+        const done = state.level > a.max;
+        const keyShadows = [];
+        for (let l = a.min; l <= a.max; l++) {
+          if (CORE_SHADOWS.some(s => s.level === l)) keyShadows.push(getShadowByLevel(l).name);
+        }
+        return `
+        <div class="holo-card rounded-xl p-4 flex items-center gap-3.5 ${isCurrent ? 'border-cyan-300 shadow-[0_0_22px_rgba(34,211,238,0.28)]' : done ? 'opacity-90' : 'opacity-65'}">
+          <div class="w-16 shrink-0 text-center py-2 rounded-lg font-mono ${isCurrent ? 'bg-cyan-400/20 border border-cyan-300 text-cyan-200' : done ? 'bg-emerald-400/15 border border-emerald-400/40 text-emerald-300' : 'bg-[#041226] border border-sky-400/25 text-sky-300/70'}">
+            <div class="text-[11px]">LVL</div>
+            <div class="text-sm font-black">${a.min}-${a.max}</div>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-sm font-bold text-white">${a.arc}</span>
+              <span class="text-[11px] font-mono px-1.5 py-0.5 rounded bg-sky-400/15 text-cyan-200">${a.rank}</span>
+              ${isCurrent ? `<span class="text-[11px] font-mono font-bold text-cyan-300">● CURRENT</span>` : done ? `<span class="text-[11px] font-mono text-emerald-300">✓ CLEARED</span>` : ''}
+            </div>
+            <p class="text-xs text-sky-200/80 mt-0.5">${a.focus}</p>
+            ${keyShadows.length ? `<div class="text-[11px] font-mono text-cyan-300/90 mt-1">Key Shadows: ${keyShadows.join(', ')}</div>` : `<div class="text-[11px] font-mono text-sky-300/65 mt-1">+10 specialized real-life shadows</div>`}
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderStatsTab() {
+      document.getElementById('stats-rows-list').innerHTML = STAT_DEFS.map(d => `
+        <div class="py-3 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-base font-medium text-white">${d.label}</div>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="font-mono font-bold text-base text-white tabular-nums w-8 text-right">${state.stats[d.key]}</span>
+            <button ${state.statPoints <= 0 ? 'disabled' : ''} onclick="addStat('${d.key}')" class="stat-plus-btn cursor-pointer">+</button>
+          </div>
+        </div>`).join('');
+
+      document.getElementById('stats-sp-caption').textContent = state.statPoints > 0
+        ? `You have ${state.statPoints} unspent stat point${state.statPoints > 1 ? 's' : ''}. Tap + to allocate.`
+        : `Level up to earn ${state.spPerLevel} stat points.`;
+
+      // Shadow Army preview card matching Reference Image 2
+      const unlocked = getUnlockedShadows();
+      const next = getShadowByLevel(state.level + 1);
+      document.getElementById('stats-sh-count').textContent = unlocked.length;
+      document.getElementById('stats-sh-next').textContent = next ? `Next one at level ${next.level}` : 'Max 99/99 reached';
+
+      const previewEl = document.getElementById('stats-sh-preview');
+      if (unlocked.length === 0) {
+        previewEl.innerHTML = `
+          <div class="p-3 rounded-xl bg-[#041226]/70 border border-sky-400/20 text-xs text-sky-200/80">
+            Complete a quest to hit <strong class="text-cyan-300 font-mono">Level 2</strong> and awaken <strong class="text-white">Ashfang</strong> (Wolf) — your creative idea & opening hook hunter.
+          </div>`;
+      } else {
+        previewEl.innerHTML = unlocked.slice().reverse().slice(0, 3).map(s => `
+          <button onclick="openShadowModal(${s.level})" class="w-full text-left py-2 border-b border-sky-400/15 last:border-0 hover:bg-sky-400/5 rounded-lg px-1 -mx-1 transition-colors cursor-pointer">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-sm"><strong class="text-white">${escapeHtml(s.name)}</strong> <span class="text-sky-300/75">${escapeHtml(s.species)}</span></div>
+              <span class="text-xs font-mono text-sky-300/80">Level ${s.level}</span>
+            </div>
+            <div class="text-xs text-sky-200/85 mt-1">${escapeHtml(s.hunt)}</div>
+          </button>`).join('');
+      }
+
+      renderRadar();
+    }
+
+    function renderRadar() {
+      const svg = document.getElementById('stats-radar-svg');
+      if (!svg) return;
+      const cx = 160, cy = 148, r = 92;
+      const vals = STAT_DEFS.map(d => state.stats[d.key]);
+      const maxV = Math.max(20, ...vals);
+      const ang = i => (Math.PI * 2 * i) / 5 - Math.PI / 2;
+      const pt = (i, rad) => [cx + Math.cos(ang(i)) * rad, cy + Math.sin(ang(i)) * rad];
+
+      const rings = [0.25, 0.5, 0.75, 1].map(sc => {
+        const pts = STAT_DEFS.map((_, i) => pt(i, r * sc).map(n => n.toFixed(1)).join(',')).join(' ');
+        return `<polygon points="${pts}" fill="none" stroke="rgba(56,189,248,0.28)" stroke-width="1"/>`;
+      }).join('');
+
+      const spokes = STAT_DEFS.map((_, i) => {
+        const [x, y] = pt(i, r);
+        return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(56,189,248,0.28)" stroke-width="1"/>`;
+      }).join('');
+
+      const shapePts = vals.map((v, i) => pt(i, (v / maxV) * r).map(n => n.toFixed(1)).join(',')).join(' ');
+      const labels = STAT_DEFS.map((d, i) => {
+        const [x, y] = pt(i, r + 24);
+        return `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle" fill="#b8dcff" font-size="12" font-family="ui-monospace, monospace" font-weight="600">${d.key} ${vals[i]}</text>`;
+      }).join('');
+
+      svg.innerHTML = `
+        <defs>
+          <filter id="glowLine" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        ${rings}
+        ${spokes}
+        <polygon points="${shapePts}" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="2.4" filter="url(#glowLine)"/>
+        ${labels}
+      `;
+    }
+
+    function renderShadowsTab() {
+      const unlocked = getUnlockedShadows();
+      document.getElementById('army-unlocked-count').textContent = `${unlocked.length} / 99`;
+      const nextSh = getShadowByLevel(state.level + 1);
+      document.getElementById('army-next-unlock-txt').textContent = nextSh ? `Next: ${nextSh.name} at Level ${nextSh.level}` : 'Full Army Awakened!';
+
+      const chips = ['Procrastinating', 'Stressed', 'Need idea', 'Low energy', 'Hard study', 'Tough talk', 'Money impulse', 'Can’t sleep', 'Big decision'];
+      document.getElementById('quick-situation-chips').innerHTML = chips.map(c => `
+        <button onclick="quickSituation('${c}')" class="px-2.5 py-1 rounded-full bg-[#041226]/90 border border-sky-400/35 hover:border-cyan-300 text-xs font-mono text-sky-100 cursor-pointer">${c}</button>
+      `).join('');
+
+      document.querySelectorAll('.sf-btn').forEach(b => {
+        const active = b.dataset.sfilter === sFilter;
+        b.className = `sf-btn px-3 py-1.5 rounded-md text-xs font-mono cursor-pointer ${active ? 'bg-cyan-400/25 border border-cyan-300 text-white font-bold' : 'bg-[#061830]/75 border border-sky-400/25 text-sky-200/75'}`;
+      });
+
+      let list = [];
+      if (sFilter === 'unlocked') {
+        list = unlocked;
+      } else if (sFilter === 'upcoming') {
+        for (let l = Math.max(2, state.level + 1); l <= Math.min(MAX_LEVEL, state.level + 12); l++) list.push(getShadowByLevel(l));
+      } else {
+        for (let l = 2; l <= Math.min(MAX_LEVEL, Math.max(20, state.level + 10)); l++) list.push(getShadowByLevel(l));
+      }
+
+      const grid = document.getElementById('shadow-army-grid');
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="sm:col-span-2 holo-card rounded-2xl p-8 text-center space-y-2">
+            <div class="sys-spaced text-xs font-bold">No Shadows Unlocked Yet</div>
+            <p class="text-sm text-sky-100">Complete your first quest to hit <strong class="font-mono text-cyan-300">LVL 2</strong> and awaken <strong class="text-white">Ashfang</strong> (Wolf)!</p>
+            <button onclick="setShadowFilter('upcoming')" class="mt-2 px-4 py-2 rounded-lg bg-sky-500/20 border border-cyan-300/60 text-xs font-mono text-cyan-100 cursor-pointer">Preview Upcoming Shadows</button>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(s => {
+        const isUnlocked = s.level <= state.level;
+        return `
+        <div class="holo-card rounded-xl p-4 flex flex-col justify-between gap-3 ${isUnlocked ? 'border-cyan-400/55' : 'opacity-75'}">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-base font-extrabold text-white">${escapeHtml(s.name)}</span>
+                <span class="text-xs font-mono text-sky-300/80 ml-1">${escapeHtml(s.species)}</span>
+              </div>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded ${isUnlocked ? 'bg-emerald-400/15 border border-emerald-400/40 text-emerald-300' : 'bg-[#041226] border border-sky-400/25 text-sky-300/75'}">
+                ${isUnlocked ? `LV.${s.level} READY` : `UNLOCK LV.${s.level}`}
+              </span>
+            </div>
+            <div class="text-xs font-mono text-cyan-300">${escapeHtml(s.domain)}</div>
+            <p class="text-xs text-sky-100/85 leading-relaxed">${escapeHtml(s.hunt)}</p>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-sky-400/15">
+            <button onclick="openShadowModal(${s.level})" class="flex-1 py-2 rounded-lg text-xs font-bold ${isUnlocked ? 'bg-slate-100 hover:bg-white text-slate-950' : 'bg-[#041226] border border-sky-400/35 text-sky-200 hover:border-cyan-300'} cursor-pointer">
+              ${isUnlocked ? 'Summon for Help' : 'Preview Protocol'}
+            </button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const midnight = new Date(now);
+      midnight.setHours(24, 0, 0, 0);
+      const diff = Math.max(0, Math.floor((midnight - now) / 1000));
+      const h = String(Math.floor(diff / 3600)).padStart(2, '0');
+      const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+      const s = String(diff % 60).padStart(2, '0');
+      const el = document.getElementById('daily-countdown');
+      if (el) el.textContent = `${h}:${m}:${s}`;
+    }
+
+    function renderAll() {
+      renderTop();
+      renderQuestTab();
+      renderPathTab();
+      renderStatsTab();
+      renderShadowsTab();
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        ['shadow-modal', 'levelup-modal', 'quest-modal', 'goal-modal', 'settings-modal', 'confirm-modal'].forEach(closeModal);
+      }
+    });
+
+    // Auto-flush progress when switching apps or closing tab
+    window.addEventListener('beforeunload', () => persist());
+    window.addEventListener('pagehide', () => persist());
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') persist();
+    });
+
+    
+    // Register Offline PWA Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('pwa-install-btn');
+      if (btn) btn.classList.remove('hidden');
+    });
+    function triggerInstallApp() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      deferredInstallPrompt.userChoice.finally(() => {
+        deferredInstallPrompt = null;
+        const btn = document.getElementById('pwa-install-btn');
+        if (btn) btn.classList.add('hidden');
+      });
+    }
+
+    // Boot
+    renderStorageDiagnostics();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    switchTab('quest');
+    renderAll();
+  </script>
+</body>
+</html>

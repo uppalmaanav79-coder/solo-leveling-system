@@ -1,0 +1,25 @@
+{
+  "name": "Solo Leveling System — Level 100 Hunter Console",
+  "short_name": "Solo System",
+  "description": "Level 100 Progressive Overload Workout Tracker & Real-Life Shadow Army PWA.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#040914",
+  "theme_color": "#061529",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
