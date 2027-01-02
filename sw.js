@@ -1,4 +1,4 @@
-const CACHE_NAME = 'solo-leveling-v2';
+const CACHE_NAME = 'solo-leveling-v3';
 const ASSETS = [
   './',
   './index.html',

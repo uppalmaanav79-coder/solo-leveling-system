@@ -372,9 +372,49 @@
               </div>
               <div>
                 <div id="daily-arc-name" class="text-sm sm:text-base font-semibold text-white underline underline-offset-4 decoration-sky-300/70">
-                  Main Character Training Arc
+                  Preparation to Become Strong
+                </div>
+                <div class="text-[11px] font-mono text-cyan-200/80 mt-1" id="daily-mode-subtitle">
+                  Canon Daily Quest · Progressive Overload Active
                 </div>
               </div>
+            </div>
+
+            <!-- Compact System Actions: Rules / Shop / Box -->
+            <div class="grid grid-cols-3 gap-1.5 text-[11px] font-mono">
+              <button onclick="openModal('rules-modal')" class="py-1.5 px-2 rounded-lg bg-[#031024]/80 border border-sky-400/35 hover:border-cyan-300 text-cyan-100 font-bold cursor-pointer">
+                [RULES]
+              </button>
+              <button onclick="openShopModal()" class="py-1.5 px-2 rounded-lg bg-[#031024]/80 border border-amber-400/40 hover:border-amber-300 text-amber-200 font-bold cursor-pointer tabular-nums">
+                <span id="qi-gold">100</span>G · SHOP
+              </button>
+              <button onclick="openRandomBoxAction()" class="py-1.5 px-2 rounded-lg bg-[#031024]/80 border border-cyan-400/40 hover:border-cyan-300 text-cyan-200 font-bold cursor-pointer tabular-nums">
+                BOX (<span id="qi-boxes">0</span>)
+              </button>
+            </div>
+
+            <!-- Penalty Zone Active Banner (shown only if Penalty Quest triggered) -->
+            <div id="penalty-banner" class="hidden rounded-xl bg-rose-950/75 border border-rose-400 p-3 space-y-2 text-center">
+              <div class="text-xs font-mono font-bold tracking-widest text-rose-300 uppercase">[PENALTY QUEST: SURVIVAL]</div>
+              <p class="text-[11px] text-rose-100 leading-relaxed">
+                You missed yesterday’s Daily Quest! Complete a safe recovery reset: <strong>15 min brisk walk or light stretch</strong> (no social media).
+              </p>
+              <div class="flex gap-1.5 justify-center flex-wrap">
+                <button onclick="clearPenaltyQuest()" class="px-3 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-400 text-white text-xs font-bold cursor-pointer">Penalty Cleared</button>
+                <button id="use-shield-btn" onclick="usePenaltyShield()" class="px-3 py-1.5 rounded-lg bg-[#041226] border border-cyan-300/50 text-cyan-200 text-xs font-mono cursor-pointer">Use Rest Pass</button>
+              </div>
+            </div>
+
+            <!-- Fatigue / Recovery Line -->
+            <div class="rounded-xl bg-[#031024]/65 border border-sky-400/25 px-3 py-2 flex items-center justify-between gap-2 text-[11px] font-mono">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-sky-200/80">FATIGUE</span>
+                <span id="qi-fatigue" class="font-bold text-white tabular-nums">0/100</span>
+                <span id="qi-job" class="text-cyan-300 truncate hidden sm:inline">· Awakened Hunter</span>
+              </div>
+              <button onclick="useRecoveryPotion()" class="text-emerald-300 hover:text-emerald-200 font-bold cursor-pointer shrink-0">
+                Recover (<span id="qi-rec">1</span>)
+              </button>
             </div>
 
             <!-- Progressive Overload Stage Control -->
@@ -394,16 +434,22 @@
             <!-- GOAL Checklist -->
             <div class="space-y-2.5 pt-1">
               <div class="flex items-center justify-between text-xs font-mono tracking-wider text-sky-200 uppercase">
-                <span>GOAL (tap to log reps):</span>
+                <span>GOAL (tap to log):</span>
                 <button onclick="openAddGoalModal()" class="text-cyan-200 hover:text-white underline underline-offset-2 cursor-pointer">+ Add Goal</button>
               </div>
               <div id="daily-goals-list" class="space-y-2"></div>
             </div>
 
+            <!-- Canon Daily Rewards Preview -->
+            <div class="rounded-xl bg-[#031024]/60 border border-cyan-400/25 p-2.5 text-[11px] font-mono text-center space-y-1">
+              <div class="text-cyan-300 font-bold uppercase tracking-wider">Clear Rewards (Canon Rules)</div>
+              <div class="text-sky-100/90">Status Recovery · +<span id="qi-reward-sp">3</span> Stat Pts · 1× Random Box · XP &amp; Gold</div>
+            </div>
+
             <!-- Warning + Beginner Tip -->
             <p class="text-center text-xs leading-relaxed text-sky-100/90 pt-1">
-              <span class="font-bold text-rose-400">WARNING</span> - Failure to complete the quest within the allotted time will incur an appropriate penalty.
-              <span class="block text-[11px] text-cyan-200/80 mt-1">Newbie rule: split reps into tiny sets anytime. Targets grow slowly toward 100 as you get stronger.</span>
+              <span class="font-bold text-rose-400">WARNING</span> - Failure to complete the Daily Quest within the allotted time will result in an appropriate penalty.
+              <span class="block text-[11px] text-cyan-200/80 mt-1">Newbie rule: split reps into tiny sets anytime. Targets grow slowly toward 100 / 10 km as you get stronger.</span>
             </p>
 
             <!-- Live Countdown Timer -->
@@ -791,6 +837,14 @@
             <option value="0">Manual Only (Use − / + Buttons)</option>
           </select>
         </div>
+        <label class="flex items-center justify-between gap-2 text-xs text-sky-100 bg-[#041226] border border-sky-400/25 rounded-lg px-3 py-2 cursor-pointer">
+          <span><strong>Classic Canon 100 Mode</strong> (100/100/100/10 km)</span>
+          <input id="cfg-canon-hard" type="checkbox" class="accent-cyan-400 w-4 h-4" />
+        </label>
+        <label class="flex items-center justify-between gap-2 text-xs text-sky-100 bg-[#041226] border border-sky-400/25 rounded-lg px-3 py-2 cursor-pointer">
+          <span>Auto-trigger <strong>Penalty Zone</strong> if day missed</span>
+          <input id="cfg-auto-penalty" type="checkbox" class="accent-cyan-400 w-4 h-4" />
+        </label>
         <button onclick="saveConfig()" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-white text-slate-950 font-bold text-xs cursor-pointer">Save Config</button>
       </div>
 
@@ -832,6 +886,86 @@
         <button onclick="closeModal('confirm-modal')" class="px-3.5 py-2 rounded-lg text-xs bg-[#041226] border border-sky-400/35 text-sky-200 cursor-pointer">Cancel</button>
         <button onclick="execConfirm()" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-rose-500 text-white cursor-pointer">Confirm</button>
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ORIGINAL SYSTEM RULES ==================== -->
+  <div id="rules-modal" class="sys-modal-overlay" onclick="if(event.target===this) closeModal('rules-modal')">
+    <div class="sys-modal-card max-w-md p-5 space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono tracking-widest uppercase text-cyan-200">[LAWS OF THE SYSTEM]</div>
+          <h3 class="text-xl font-black text-white mt-0.5">Original Solo Leveling Rules</h3>
+        </div>
+        <button onclick="closeModal('rules-modal')" class="w-8 h-8 rounded-lg bg-[#041226]/70 border border-sky-400/35 text-sky-200 hover:text-white cursor-pointer shrink-0">✕</button>
+      </div>
+      <div class="space-y-2.5 text-xs text-sky-100/90 leading-relaxed">
+        <div class="p-3 rounded-xl bg-[#041226]/85 border border-sky-400/30">
+          <div class="font-mono font-bold text-cyan-300">1. DAILY QUEST: PREPARATION TO BECOME STRONG</div>
+          <p class="mt-0.5">Push-ups, Sit-ups, Squats, and Running. Resets daily at <strong>00:00</strong>. Starts at Newbie Stage 1 (5 / 6 / 8 / 0.5 km) and scales safely up to the canon <strong>100 / 100 / 100 / 10 km</strong>.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-[#041226]/85 border border-sky-400/30">
+          <div class="font-mono font-bold text-cyan-300">2. DAILY CLEAR REWARDS (ALL 3 GRANTED)</div>
+          <p class="mt-0.5">Clearing the Daily Quest awards <strong>Status Recovery</strong> (Fatigue → 0), <strong>+3 Stat Points</strong>, <strong>1× Random Box</strong>, plus XP &amp; Gold.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-[#041226]/85 border border-rose-400/40">
+          <div class="font-mono font-bold text-rose-300">3. PENALTY ZONE: SURVIVAL</div>
+          <p class="mt-0.5">Missing a day activates a safe real-world Penalty Quest (15 min walk/stretch, zero social media) — or spend a <strong>Rest Day Pass</strong> when sick/recovering.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-[#041226]/85 border border-sky-400/30">
+          <div class="font-mono font-bold text-cyan-300">4. FATIGUE, GOLD &amp; SHOP</div>
+          <p class="mt-0.5">Quests build <strong>Fatigue (0–100)</strong>. Spend <strong>Gold</strong> in the System Shop for Recovery Scrolls, Rest Passes, Random Boxes, and Instant Dungeon Keys.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-[#041226]/85 border border-sky-400/30">
+          <div class="font-mono font-bold text-cyan-300">5. LEVEL 100 &amp; JOB CHANGE</div>
+          <p class="mt-0.5">Every level grants Stat Points and extracts a <strong>Real-Life Shadow Companion</strong>. Reach <strong>Level 40</strong> to trigger the <strong>Shadow Monarch</strong> Job Change title.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-[#041226]/85 border border-amber-400/35">
+          <div class="font-mono font-bold text-amber-300">6. SECRET BONUS (DOUBLE EFFORT)</div>
+          <p class="mt-0.5">Going above 100% effort (or tapping the <strong>Canon 100 Mode</strong> toggle in Config) unlocks extra Gold, XP, and bragging rights — completely optional.</p>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="closeModal('rules-modal'); triggerTestPenalty();" class="flex-1 py-2 rounded-xl bg-[#041226] border border-rose-400/40 text-xs font-mono text-rose-200 cursor-pointer">Test Penalty</button>
+        <button onclick="closeModal('rules-modal')" class="flex-1 py-2 rounded-xl bg-slate-100 text-slate-950 text-xs font-bold cursor-pointer">Understood</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SYSTEM SHOP & INVENTORY ==================== -->
+  <div id="shop-modal" class="sys-modal-overlay" onclick="if(event.target===this) closeModal('shop-modal')">
+    <div class="sys-modal-card max-w-md p-5 space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono tracking-widest uppercase text-amber-300">[SYSTEM STORE]</div>
+          <h3 class="text-xl font-black text-white mt-0.5">Shop &amp; Inventory</h3>
+          <div class="text-xs font-mono text-amber-200 mt-0.5">Gold: <span id="shop-gold" class="font-bold">100</span> G</div>
+        </div>
+        <button onclick="closeModal('shop-modal')" class="w-8 h-8 rounded-lg bg-[#041226]/70 border border-sky-400/35 text-sky-200 hover:text-white cursor-pointer shrink-0">✕</button>
+      </div>
+      <div id="shop-items-list" class="space-y-2.5"></div>
+      <div class="border-t border-sky-400/20 pt-3">
+        <div class="text-[11px] font-mono uppercase text-sky-300 mb-2">Your Inventory</div>
+        <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+          <div class="p-2.5 rounded-lg bg-[#041226] border border-sky-400/25 flex justify-between"><span>Recovery</span><span id="inv-recovery" class="text-emerald-300 font-bold">1</span></div>
+          <div class="p-2.5 rounded-lg bg-[#041226] border border-sky-400/25 flex justify-between"><span>Rest Pass</span><span id="inv-shields" class="text-cyan-300 font-bold">1</span></div>
+          <div class="p-2.5 rounded-lg bg-[#041226] border border-sky-400/25 flex justify-between"><span>Dungeon Key</span><span id="inv-keys" class="text-amber-300 font-bold">0</span></div>
+          <div class="p-2.5 rounded-lg bg-[#041226] border border-sky-400/25 flex justify-between"><span>Random Box</span><span id="inv-boxes" class="text-cyan-200 font-bold">0</span></div>
+        </div>
+        <button onclick="useDungeonKey()" class="mt-2.5 w-full py-2 rounded-xl bg-cyan-500/20 border border-cyan-300/60 text-xs font-mono font-bold text-cyan-100 cursor-pointer">
+          Use Instant Dungeon Key (Spawn +120 XP Raid)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RANDOM LOOT BOX / REWARD ==================== -->
+  <div id="reward-modal" class="sys-modal-overlay" onclick="if(event.target===this) closeModal('reward-modal')">
+    <div class="sys-modal-card max-w-sm p-6 text-center space-y-4">
+      <div class="text-xs font-mono tracking-[0.24em] uppercase text-amber-300">[RANDOM BOX OPENED]</div>
+      <h3 class="text-2xl font-black text-white sys-glow-text" id="rw-title">Reward Acquired!</h3>
+      <div class="p-4 rounded-xl bg-[#041226]/90 border border-cyan-400/45 text-sm font-mono text-cyan-100" id="rw-body"></div>
+      <button onclick="closeModal('reward-modal')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-white text-slate-950 font-bold text-xs cursor-pointer">Claim</button>
     </div>
   </div>
 
@@ -1008,103 +1142,137 @@
       { prefix: 'Void', species: 'Archon', domain: 'Negotiation & Value Asking', keywords: ['salary', 'raise', 'price', 'deal', 'client', 'negotiate'], hunt: 'Protocol: Evidence + Silence Offer', situation: 'Negotiating pay, pricing, deadlines, or a fairer deal.', steps: ['State concrete results or value delivered in bullet points.', 'Make one clear ask with a specific number or date.', 'Hold comfortable silence — do not negotiate against yourself.'] },
     ];
 
-    // Progressive Overload Core Goal Blueprints (starts newbie-friendly, climbs smoothly to 100!)
-    function calcCoreTarget(id, stage) {
+    // Canon Solo Leveling Core Goal Blueprints (starts newbie-friendly, climbs smoothly to 100 / 10 km!)
+    function calcCoreTarget(id, stage, forceCanon = false) {
+      if (forceCanon) {
+        if (id === 'g4') return 10; // 10 km
+        return 100;
+      }
       const s = Math.max(0, stage);
       if (id === 'g1') { // Push-Up: 5 -> 100
         return Math.min(100, s < 6 ? 5 + s : Math.round(10 + (s - 5) * 2.45 + Math.pow(s - 5, 1.08) * 0.18));
       }
-      if (id === 'g2') { // Sit-Up / Crunch: 6 -> 100
+      if (id === 'g2') { // Sit-Up: 6 -> 100
         return Math.min(100, s < 6 ? 6 + s * 2 : Math.round(16 + (s - 5) * 2.5));
       }
       if (id === 'g3') { // Squat: 8 -> 100
         return Math.min(100, s < 6 ? 8 + s * 2 : Math.round(18 + (s - 5) * 2.5));
       }
-      if (id === 'g4') { // Arm Curl: 6 -> 36
-        return Math.min(36, s < 6 ? 6 + s : Math.round(11 + (s - 5) * 1.1));
+      if (id === 'g4') { // Running (km): 0.5 -> 10 km
+        const km = Math.min(10, 0.5 + s * 0.25);
+        return Math.round(km * 10) / 10;
       }
       return 10;
     }
 
     function getCoreVariation(id, target) {
       if (id === 'g1') {
-        if (target <= 8) return { name: 'PUSH-UP', note: 'Wall or desk incline (easy newbie form)' };
-        if (target <= 14) return { name: 'PUSH-UP', note: 'Low table / bed incline' };
-        if (target <= 25) return { name: 'PUSH-UP', note: 'Knee push-ups on a soft mat' };
-        if (target <= 45) return { name: 'PUSH-UP', note: 'Mix: first reps full, finish on knees' };
-        return { name: 'PUSH-UP', note: 'Full push-ups (split into small sets)' };
+        if (target <= 8) return { name: 'PUSH-UP', note: 'Wall or desk incline (easy newbie form)', unit: '' };
+        if (target <= 14) return { name: 'PUSH-UP', note: 'Low table / bed incline', unit: '' };
+        if (target <= 25) return { name: 'PUSH-UP', note: 'Knee push-ups on a soft mat', unit: '' };
+        if (target <= 45) return { name: 'PUSH-UP', note: 'Mix: first reps full, finish on knees', unit: '' };
+        return { name: 'PUSH-UP', note: 'Full push-ups (split into small sets)', unit: '' };
       }
       if (id === 'g2') {
-        if (target <= 14) return { name: 'SIT-UP', note: 'Gentle crunches / half sit-ups' };
-        if (target <= 30) return { name: 'SIT-UP', note: 'Bent-knee sit-ups (feet anchored)' };
-        return { name: 'SIT-UP', note: 'Full sit-ups (steady controlled sets)' };
+        if (target <= 14) return { name: 'SIT-UP', note: 'Gentle crunches / half sit-ups', unit: '' };
+        if (target <= 30) return { name: 'SIT-UP', note: 'Bent-knee sit-ups (feet anchored)', unit: '' };
+        return { name: 'SIT-UP', note: 'Full sit-ups (steady controlled sets)', unit: '' };
       }
       if (id === 'g3') {
-        if (target <= 14) return { name: 'SQUAT', note: 'Chair / box squats (sit & stand)' };
-        if (target <= 30) return { name: 'SQUAT', note: 'Assisted or bodyweight half squats' };
-        return { name: 'SQUAT', note: 'Full bodyweight squats (small sets)' };
+        if (target <= 14) return { name: 'SQUAT', note: 'Chair / box squats (sit & stand)', unit: '' };
+        if (target <= 30) return { name: 'SQUAT', note: 'Assisted or bodyweight half squats', unit: '' };
+        return { name: 'SQUAT', note: 'Full bodyweight squats (small sets)', unit: '' };
       }
       if (id === 'g4') {
-        if (target <= 10) return { name: 'ARM-CURL', note: 'Water bottles or light weight (total reps)' };
-        if (target <= 20) return { name: 'DUMBBELL-CURL', note: 'Light dumbbells, slow tempo' };
-        return { name: 'DUMBBELL-CURL', note: 'Steady sets with progressive weight' };
+        if (target <= 1.5) return { name: 'RUNNING (KM)', note: 'Brisk walk or slow jog — outdoors or treadmill', unit: ' km' };
+        if (target <= 4) return { name: 'RUNNING (KM)', note: 'Run/walk intervals at comfortable pace', unit: ' km' };
+        return { name: 'RUNNING (KM)', note: 'Steady endurance run (canon target: 10 km)', unit: ' km' };
       }
-      return { name: 'GOAL', note: '' };
+      return { name: 'GOAL', note: '', unit: '' };
     }
 
-    function getOverloadLabel(stage) {
+    function getOverloadLabel(stage, forceCanon = false) {
+      if (forceCanon) return 'Canon 100 / 10 km';
       if (stage <= 1) return 'Newbie Base';
       if (stage <= 4) return 'Foundation Build';
       if (stage <= 9) return 'Beginner Rising';
       if (stage <= 17) return 'Intermediate Grind';
       if (stage <= 28) return 'Hunter Conditioning';
       if (stage <= 37) return 'Peak Ascent';
-      return '100-Rep Monarch';
+      return 'Canon 100 Monarch';
     }
 
-    function buildCoreGoals(stage = 0) {
+    function buildCoreGoals(stage = 0, forceCanon = false) {
       return ['g1', 'g2', 'g3', 'g4'].map(id => {
-        const target = calcCoreTarget(id, stage);
+        const target = calcCoreTarget(id, stage, forceCanon);
         const v = getCoreVariation(id, target);
-        const step = target <= 10 ? 1 : target <= 24 ? 2 : target <= 50 ? 5 : 10;
-        return { id, name: v.name, note: v.note, done: 0, target, step, isCore: true };
+        const step = id === 'g4' ? (target <= 2 ? 0.5 : 1) : (target <= 10 ? 1 : target <= 24 ? 2 : target <= 50 ? 5 : 10);
+        return { id, name: v.name, note: v.note, unit: v.unit || '', done: 0, target, step, isCore: true };
       });
     }
 
-    const DEFAULT_GOALS = buildCoreGoals(0);
+    const DEFAULT_GOALS = buildCoreGoals(0, false);
 
+    // Original Solo Leveling Canon Quests (adapted to safe, motivating real-life goals)
     const DEFAULT_QUESTS = [
-      { id: 'xq1', title: '15-min Focused Session', desc: 'Start small. Phone away, move one real-life goal forward.', category: 'side', rank: 'E', xp: 40, completed: false },
-      { id: 'xq2', title: 'Clear One Small Avoided Task', desc: 'Summon Igris for a 5-minute breach — finish just one.', category: 'boss', rank: 'C', xp: 95, completed: false },
-      { id: 'xq3', title: 'Read 5 Pages / Learn 1 Concept', desc: 'Easy daily reps to steadily sharpen INT & SEN.', category: 'side', rank: 'E', xp: 35, completed: false },
+      { id: 'slq1', title: 'Courage of the Weak', desc: 'Normal Quest · Complete your first Daily Quest without quitting.', category: 'side', rank: 'E', xp: 40, gold: 100, completed: false },
+      { id: 'slq2', title: 'Instant Dungeon: Hapjeong Station', desc: 'Enter a 25-min zero-distraction focus block (phone away).', category: 'side', rank: 'D', xp: 85, gold: 250, completed: false },
+      { id: 'slq3', title: 'Urgent Quest: Defeat the Enemies', desc: 'Clear the 1–3 real-life tasks you have been avoiding today.', category: 'boss', rank: 'C', xp: 140, gold: 450, completed: false },
+      { id: 'slq4', title: 'Boss Raid: Blue Venom-Fanged Kasaka', desc: 'Finish your hardest real-life task or workout of the week.', category: 'boss', rank: 'B', xp: 220, gold: 750, completed: false },
+      { id: 'slq5', title: 'Job Change: Necromancer', desc: 'Story Quest · Ship a major personal project milestone.', category: 'boss', rank: 'A', xp: 400, gold: 1500, completed: false },
+      { id: 'slq6', title: 'Demon Castle — Floor 100', desc: 'Final Gate · Sustain a 7-day streak or complete your biggest goal.', category: 'boss', rank: 'S', xp: 650, gold: 3000, completed: false },
+    ];
+
+    const SHOP_ITEMS = [
+      { id: 'recovery', name: 'Status Recovery Scroll', cost: 250, desc: 'Resets Fatigue to 0 and restores full Hunter condition.' },
+      { id: 'shields', name: 'Rest Day Pass (Penalty Shield)', cost: 350, desc: 'Blocks 1 Penalty Quest on sick, travel, or recovery days.' },
+      { id: 'boxes', name: 'Random Loot Box', cost: 300, desc: 'Open for random XP, Gold, Stat Points, or Dungeon Keys.' },
+      { id: 'keys', name: 'Instant Dungeon Key', cost: 500, desc: 'Spawns a bonus 25-min Focus Raid worth +120 XP & 400 G.' },
     ];
 
     function syncCoreGoalTargets(resetDone = false) {
       const stage = state.overloadStage || 0;
+      const forceCanon = !!state.canonHardcore;
       state.dailyGoals.forEach(g => {
         if (g.isCore || ['g1', 'g2', 'g3', 'g4'].includes(g.id)) {
-          const target = calcCoreTarget(g.id, stage);
+          const target = calcCoreTarget(g.id, stage, forceCanon);
           const v = getCoreVariation(g.id, target);
           g.isCore = true;
           g.name = v.name;
           g.note = v.note;
+          g.unit = v.unit || '';
           g.target = target;
-          g.step = target <= 10 ? 1 : target <= 24 ? 2 : target <= 50 ? 5 : 10;
+          g.step = g.id === 'g4' ? (target <= 2 ? 0.5 : 1) : (target <= 10 ? 1 : target <= 24 ? 2 : target <= 50 ? 5 : 10);
           if (resetDone) g.done = 0;
-          else g.done = Math.min(g.done, target);
+          else g.done = Math.min(Number(g.done) || 0, target);
         }
       });
+    }
+
+    function getJobTitle(level) {
+      if (level >= 91) return 'Shadow Sovereign';
+      if (level >= 40) return 'Shadow Monarch';
+      if (level >= 25) return 'Necromancer Candidate';
+      return 'Awakened Hunter';
     }
 
     function defaultState() {
       return {
         hunterName: 'Hunter',
-        dailyArcName: 'Main Character Training Arc',
+        dailyArcName: 'Preparation to Become Strong',
         level: 1,
         xp: 0,
         totalXp: 0,
         statPoints: 0,
         spPerLevel: 3,
+        gold: 100,
+        fatigue: 0,
+        penaltyActive: false,
+        autoPenalty: false,
+        canonHardcore: false,
+        lastActiveDate: todayKey(),
+        canonVersion: 3,
+        inventory: { recovery: 1, shields: 1, keys: 0, boxes: 0 },
         stats: { STR: 10, VIT: 10, AGI: 10, INT: 10, SEN: 10 },
         day: 1,
         overloadStage: 0,
@@ -1118,8 +1286,8 @@
         questsCleared: 0,
         soundEnabled: true,
         logs: [
-          { text: 'SYSTEM INITIALIZED — Path to Level 100 unlocked (Newbie Progressive Overload active).', ts: new Date().toISOString() },
-          { text: 'Day 1 starts gentle: 5 Wall Push-Ups, 6 Crunches, 8 Chair Squats, 6 Light Curls.', ts: new Date().toISOString() },
+          { text: 'SYSTEM: [Preparation to Become Strong] initialized (Newbie Overload → 100 / 10 km).', ts: new Date().toISOString() },
+          { text: 'Rules unlocked: Daily Rewards (Recovery + 3 SP + Random Box), Shop, Gold & Penalty Zone.', ts: new Date().toISOString() },
         ]
       };
     }
@@ -1168,16 +1336,22 @@
 
     function mergeLoadedState(p) {
       const merged = Object.assign(defaultState(), p, {
-        stats: Object.assign({ STR: 10, VIT: 10, AGI: 10, INT: 10, SEN: 10 }, p.stats || {})
+        stats: Object.assign({ STR: 10, VIT: 10, AGI: 10, INT: 10, SEN: 10 }, p.stats || {}),
+        inventory: Object.assign({ recovery: 1, shields: 1, keys: 0, boxes: 0 }, p.inventory || {}),
       });
-      const hasOldStatic = Array.isArray(p.dailyGoals) && p.overloadStage === undefined &&
-        p.dailyGoals.some(g => g.id === 'g1' && g.target === 100);
-      if (hasOldStatic) {
-        merged.overloadStage = 0;
-        merged.overloadPace = 2;
-        merged.dailyClearsCount = 0;
-        const customGoals = p.dailyGoals.filter(g => !['g1', 'g2', 'g3', 'g4'].includes(g.id));
-        merged.dailyGoals = [...buildCoreGoals(0), ...customGoals];
+      // Migrate older saves cleanly to Canon Daily Quest (g4 -> Running km) while preserving progress!
+      if (!p.canonVersion || p.canonVersion < 3) {
+        const stage = merged.overloadStage || 0;
+        const customGoals = (merged.dailyGoals || []).filter(g => !['g1', 'g2', 'g3', 'g4'].includes(g.id));
+        merged.dailyGoals = [...buildCoreGoals(stage, !!merged.canonHardcore), ...customGoals];
+        if (merged.dailyArcName === 'Main Character Training Arc') {
+          merged.dailyArcName = 'Preparation to Become Strong';
+        }
+        // Keep any user-added quests; replace only untouched old default IDs
+        const customQuests = (merged.extraQuests || []).filter(q => !['xq1', 'xq2', 'xq3'].includes(q.id));
+        const hasCanon = customQuests.some(q => q.id === 'slq1');
+        merged.extraQuests = hasCanon ? customQuests : [...JSON.parse(JSON.stringify(DEFAULT_QUESTS)), ...customQuests];
+        merged.canonVersion = 3;
       }
       return merged;
     }
@@ -1382,7 +1556,7 @@
       if (g.done >= g.target) {
         g.done = 0;
       } else {
-        g.done = Math.min(g.target, g.done + (g.step || 1));
+        g.done = Math.min(g.target, Math.round((Number(g.done) + Number(g.step || 1)) * 10) / 10);
       }
       chime('tap');
       checkDailyGoalAutoStatus();
@@ -1444,20 +1618,205 @@
         state.dailyGoals.forEach(g => { g.done = g.target; });
       }
       state.dailyClearedDate = today;
+      state.lastActiveDate = today;
       state.questsCleared += 1;
       state.dailyClearsCount = (state.dailyClearsCount || 0) + 1;
-      const dailyXp = 75 + Math.floor(state.level * 1.5);
-      addLog(`Cleared Daily Quest (Day ${state.day}, Stage ${(state.overloadStage || 0) + 1}) for +${dailyXp} XP.`);
+      const dailyXp = state.canonHardcore ? 160 + Math.floor(state.level * 2) : 75 + Math.floor(state.level * 1.5);
+      const dailyGold = state.canonHardcore ? 500 : 200 + state.level * 10;
+      const bonusSp = 3; // Canon Daily Quest reward: +3 Stat Points!
 
-      // Check automatic Progressive Overload bump
+      // Canon 3 Daily Rewards: 1) Status Recovery, 2) +3 Stat Points, 3) 1x Random Box
+      state.fatigue = 0;
+      state.statPoints += bonusSp;
+      state.gold = (state.gold || 0) + dailyGold;
+      if (!state.inventory) state.inventory = { recovery: 1, shields: 1, keys: 0, boxes: 0 };
+      state.inventory.boxes = (state.inventory.boxes || 0) + 1;
+
+      addLog(`CLEARED [Preparation to Become Strong] Day ${state.day}: Status Recovery, +${bonusSp} SP, +${dailyGold}G, 1× Random Box, +${dailyXp} XP.`);
+      toast(`DAILY REWARDS: Recovery · +${bonusSp} SP · +${dailyGold}G · 1× Box!`, 'ok');
+
+      // Check automatic Progressive Overload bump (when not in Canon Hardcore mode)
       const pace = Number(state.overloadPace ?? 2);
-      if (pace > 0 && state.dailyClearsCount % pace === 0 && (state.overloadStage || 0) < 39) {
+      if (!state.canonHardcore && pace > 0 && state.dailyClearsCount % pace === 0 && (state.overloadStage || 0) < 39) {
         state.overloadStage = (state.overloadStage || 0) + 1;
         addLog(`PROGRESSIVE OVERLOAD! Advanced to Stage ${state.overloadStage + 1} (${getOverloadLabel(state.overloadStage)}).`);
         setTimeout(() => toast(`PROGRESSIVE OVERLOAD → Stage ${state.overloadStage + 1}! Next day adds a few reps.`, 'cyan'), 500);
       }
 
       grantXp(dailyXp, `Daily Quest Day ${state.day}`);
+    }
+
+    // ==================== CANON RULES, SHOP, RANDOM BOX & PENALTY ====================
+    function checkMissedDayPenalty() {
+      const today = todayKey();
+      const last = state.lastActiveDate || today;
+      if (last !== today) {
+        if (state.autoPenalty && state.dailyClearedDate !== last && !state.penaltyActive) {
+          state.penaltyActive = true;
+          addLog(`[PENALTY ZONE] Missed Daily Quest on ${last}. Survival quest activated.`);
+        }
+        state.lastActiveDate = today;
+        persist();
+      }
+    }
+
+    function triggerTestPenalty() {
+      state.penaltyActive = true;
+      addLog('[PENALTY QUEST: SURVIVAL] Activated (test preview).');
+      toast('Penalty Quest activated!', 'warn');
+      persist();
+      renderQuestTab();
+    }
+
+    function clearPenaltyQuest() {
+      state.penaltyActive = false;
+      state.fatigue = Math.max(0, (state.fatigue || 0) - 20);
+      state.gold = (state.gold || 0) + 80;
+      addLog('Cleared [PENALTY QUEST: SURVIVAL] (+80G, +30 XP).');
+      persist();
+      grantXp(30, 'Penalty Survival Cleared');
+    }
+
+    function usePenaltyShield() {
+      if (!state.inventory || (state.inventory.shields || 0) <= 0) {
+        toast('No Rest Day Pass left — buy one in Shop (350G)', 'warn');
+        return;
+      }
+      state.inventory.shields -= 1;
+      state.penaltyActive = false;
+      addLog('Used Rest Day Pass — Penalty Quest bypassed safely.');
+      toast('Penalty bypassed with Rest Day Pass!', 'ok');
+      persist();
+      renderQuestTab();
+    }
+
+    function useRecoveryPotion() {
+      if ((state.fatigue || 0) <= 0) {
+        toast('Fatigue is already 0/100!', 'cyan');
+        return;
+      }
+      if (!state.inventory || (state.inventory.recovery || 0) <= 0) {
+        toast('No Recovery Scroll — buy in Shop (250G)', 'warn');
+        return;
+      }
+      state.inventory.recovery -= 1;
+      state.fatigue = 0;
+      chime('ok');
+      addLog('Used Status Recovery Scroll — Fatigue reset to 0/100.');
+      toast('STATUS RECOVERY! Fatigue → 0', 'ok');
+      persist();
+      renderQuestTab();
+    }
+
+    function openShopModal() {
+      document.getElementById('shop-gold').textContent = (state.gold || 0).toLocaleString();
+      const inv = state.inventory || { recovery: 0, shields: 0, keys: 0, boxes: 0 };
+      document.getElementById('inv-recovery').textContent = inv.recovery || 0;
+      document.getElementById('inv-shields').textContent = inv.shields || 0;
+      document.getElementById('inv-keys').textContent = inv.keys || 0;
+      document.getElementById('inv-boxes').textContent = inv.boxes || 0;
+
+      document.getElementById('shop-items-list').innerHTML = SHOP_ITEMS.map(item => `
+        <div class="p-3 rounded-xl bg-[#041226]/90 border border-sky-400/30 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-sm font-bold text-white">${escapeHtml(item.name)}</div>
+            <div class="text-[11px] text-sky-200/80 mt-0.5">${escapeHtml(item.desc)}</div>
+          </div>
+          <button onclick="buyShopItem('${item.id}')" class="px-3 py-1.5 rounded-lg bg-amber-400/20 border border-amber-300/60 hover:bg-amber-400/35 text-xs font-mono font-bold text-amber-200 shrink-0 cursor-pointer">
+            ${item.cost}G
+          </button>
+        </div>`).join('');
+      openModal('shop-modal');
+    }
+
+    function buyShopItem(itemId) {
+      const item = SHOP_ITEMS.find(x => x.id === itemId);
+      if (!item) return;
+      if ((state.gold || 0) < item.cost) {
+        toast(`Need ${item.cost}G (have ${state.gold || 0}G)`, 'warn');
+        return;
+      }
+      state.gold -= item.cost;
+      if (!state.inventory) state.inventory = { recovery: 0, shields: 0, keys: 0, boxes: 0 };
+      state.inventory[itemId] = (state.inventory[itemId] || 0) + 1;
+      chime('tap');
+      addLog(`Shop: Bought ${item.name} (-${item.cost}G).`);
+      toast(`Acquired ${item.name}!`, 'ok');
+      persist();
+      openShopModal();
+      renderQuestTab();
+    }
+
+    function useDungeonKey() {
+      if (!state.inventory || (state.inventory.keys || 0) <= 0) {
+        toast('No Dungeon Key — buy one in Shop (500G)', 'warn');
+        return;
+      }
+      state.inventory.keys -= 1;
+      state.extraQuests.unshift({
+        id: 'key-q-' + Date.now(),
+        title: 'Instant Dungeon: 25-Min Focus Gate',
+        desc: 'Key Raid · Lock in for 25 minutes straight with zero distractions.',
+        category: 'boss',
+        rank: 'C',
+        xp: 120,
+        gold: 400,
+        completed: false,
+      });
+      chime('ok');
+      addLog('Used Instant Dungeon Key — spawned bonus Focus Gate (+120 XP, +400G).');
+      toast('Instant Dungeon Gate opened in Quests!', 'ok');
+      closeModal('shop-modal');
+      persist();
+      renderQuestTab();
+    }
+
+    function openRandomBoxAction() {
+      if (!state.inventory || (state.inventory.boxes || 0) <= 0) {
+        toast('No Random Box — clear Daily Quest or buy in Shop (300G)!', 'warn');
+        return;
+      }
+      state.inventory.boxes -= 1;
+      const roll = Math.random();
+      let title = 'Reward Acquired!';
+      let body = '';
+      if (roll < 0.30) {
+        const g = 250 + Math.floor(Math.random() * 350);
+        state.gold = (state.gold || 0) + g;
+        title = 'Treasure Drop!';
+        body = `+${g} Gold added to your Hunter wallet.`;
+      } else if (roll < 0.58) {
+        const xp = 45 + Math.floor(Math.random() * 75);
+        title = 'Elixir of Growth!';
+        body = `+${xp} Bonus XP granted toward Level 100!`;
+        addLog(`Random Box: +${xp} Bonus XP.`);
+        persist();
+        document.getElementById('rw-title').textContent = title;
+        document.getElementById('rw-body').textContent = body;
+        openModal('reward-modal');
+        grantXp(xp, 'Random Box');
+        return;
+      } else if (roll < 0.80) {
+        const sp = Math.random() < 0.35 ? 2 : 1;
+        state.statPoints += sp;
+        title = 'System Blessing!';
+        body = `+${sp} Bonus Stat Point${sp > 1 ? 's' : ''}!`;
+      } else if (roll < 0.92) {
+        state.inventory.shields = (state.inventory.shields || 0) + 1;
+        title = 'Rare Item Drop!';
+        body = '1× Rest Day Pass (Penalty Shield) added to Inventory.';
+      } else {
+        state.inventory.keys = (state.inventory.keys || 0) + 1;
+        title = 'JACKPOT DROP!';
+        body = '1× Instant Dungeon Key added to Inventory!';
+      }
+      chime('ok');
+      addLog(`Random Box: ${body}`);
+      document.getElementById('rw-title').textContent = title;
+      document.getElementById('rw-body').textContent = body;
+      persist();
+      renderAll();
+      openModal('reward-modal');
     }
 
     function adjustOverloadStage(delta) {
@@ -1478,6 +1837,7 @@
       }
       state.dailyClearedDate = null;
       state.questStarted = false;
+      state.lastActiveDate = todayKey();
       syncCoreGoalTargets(true);
       state.dailyGoals.forEach(g => { g.done = 0; });
       addLog(`Daily Quest reset for Day ${state.day} (Stage ${(state.overloadStage || 0) + 1}).`);
@@ -1497,8 +1857,11 @@
       if (!q || q.completed) return;
       q.completed = true;
       state.questsCleared += 1;
-      addLog(`Cleared [${q.rank}-Rank] "${q.title}" (+${q.xp} XP).`);
-      grantXp(q.xp, q.title);
+      const gReward = Number(q.gold) || Math.round(q.xp * 2.5);
+      state.gold = (state.gold || 0) + gReward;
+      state.fatigue = Math.min(100, (state.fatigue || 0) + (q.category === 'boss' ? 18 : 10));
+      addLog(`Cleared [${q.rank}-Rank] "${q.title}" (+${q.xp} XP, +${gReward}G).`);
+      grantXp(q.xp, `${q.title} (+${gReward}G)`);
     }
 
     function deleteExtraQuest(id) {
@@ -1798,6 +2161,10 @@
       document.getElementById('cfg-arc').value = state.dailyArcName;
       document.getElementById('cfg-sp').value = state.spPerLevel;
       document.getElementById('cfg-ov-pace').value = String(state.overloadPace ?? 2);
+      const hc = document.getElementById('cfg-canon-hard');
+      if (hc) hc.checked = !!state.canonHardcore;
+      const ap = document.getElementById('cfg-auto-penalty');
+      if (ap) ap.checked = !!state.autoPenalty;
       const codeBox = document.getElementById('cfg-save-code');
       if (codeBox) codeBox.value = encodeSaveCode(state);
       document.getElementById('cfg-log-list').innerHTML = state.logs.slice(0, 20).map(l => `
@@ -1808,13 +2175,18 @@
 
     function saveConfig() {
       state.hunterName = document.getElementById('cfg-name').value.trim() || 'Hunter';
-      state.dailyArcName = document.getElementById('cfg-arc').value.trim() || 'Main Character Training Arc';
+      state.dailyArcName = document.getElementById('cfg-arc').value.trim() || 'Preparation to Become Strong';
       state.spPerLevel = Math.max(1, Math.min(15, Number(document.getElementById('cfg-sp').value) || 3));
       state.overloadPace = Number(document.getElementById('cfg-ov-pace').value);
+      const hc = document.getElementById('cfg-canon-hard');
+      if (hc) state.canonHardcore = !!hc.checked;
+      const ap = document.getElementById('cfg-auto-penalty');
+      if (ap) state.autoPenalty = !!ap.checked;
+      syncCoreGoalTargets(false);
       persist();
       renderAll();
       closeModal('settings-modal');
-      toast('System config saved!', 'ok');
+      toast(state.canonHardcore ? 'Canon 100/10km Mode ENABLED!' : 'System config saved!', 'ok');
     }
 
     function exportSave() {
@@ -1929,23 +2301,40 @@
         <div>${unlocked.length} / 99 Shadows</div>
         <div class="truncate">${nextSh ? `Next: ${escapeHtml(nextSh.name)} (Lv.${nextSh.level})` : 'All Shadows Unlocked!'}</div>`;
 
+      // Canon System HUD fields
+      const inv = state.inventory || { recovery: 0, shields: 0, keys: 0, boxes: 0 };
+      document.getElementById('qi-gold').textContent = (state.gold || 0).toLocaleString();
+      document.getElementById('qi-boxes').textContent = inv.boxes || 0;
+      document.getElementById('qi-fatigue').textContent = `${state.fatigue || 0}/100`;
+      document.getElementById('qi-job').textContent = `· ${getJobTitle(state.level)}`;
+      document.getElementById('qi-rec').textContent = inv.recovery || 0;
+      document.getElementById('daily-mode-subtitle').textContent = state.canonHardcore
+        ? 'Classic Canon Mode · 100 / 100 / 100 / 10 km'
+        : 'Canon Daily Quest · Progressive Overload Active';
+      document.getElementById('penalty-banner').classList.toggle('hidden', !state.penaltyActive);
+      const shieldBtn = document.getElementById('use-shield-btn');
+      if (shieldBtn) shieldBtn.textContent = `Use Rest Pass (${inv.shields || 0})`;
+
       // Progressive Overload Stage banner
       const ovStage = state.overloadStage || 0;
       const ovPace = Number(state.overloadPace ?? 2);
-      document.getElementById('ov-stage-num').textContent = ovStage + 1;
-      document.getElementById('ov-stage-label').textContent = getOverloadLabel(ovStage);
-      if (ovStage >= 39) {
-        document.getElementById('ov-stage-next').textContent = 'Max stage reached — 100-Rep Monarch!';
+      document.getElementById('ov-stage-num').textContent = state.canonHardcore ? 'MAX' : (ovStage + 1);
+      document.getElementById('ov-stage-label').textContent = getOverloadLabel(ovStage, !!state.canonHardcore);
+      if (state.canonHardcore) {
+        document.getElementById('ov-stage-next').textContent = 'Canon 100 / 10 km active · Toggle off in Config';
+      } else if (ovStage >= 39) {
+        document.getElementById('ov-stage-next').textContent = 'Max stage reached — Canon 100 Monarch!';
       } else if (ovPace === 0) {
-        document.getElementById('ov-stage-next').textContent = 'Manual mode · Tap − / + to adjust reps';
+        document.getElementById('ov-stage-next').textContent = 'Manual mode · Tap − / + to adjust targets';
       } else {
         const rem = ovPace - ((state.dailyClearsCount || 0) % ovPace);
-        document.getElementById('ov-stage-next').textContent = `Next rep bump after ${rem} more clear${rem === 1 ? '' : 's'}`;
+        document.getElementById('ov-stage-next').textContent = `Next bump after ${rem} more clear${rem === 1 ? '' : 's'}`;
       }
 
       // Daily Goals Checklist
       document.getElementById('daily-goals-list').innerHTML = state.dailyGoals.map(g => {
         const done = g.done >= g.target;
+        const unit = g.unit || '';
         return `
         <div class="flex items-center justify-between gap-2 py-1.5 border-b border-sky-200/15 last:border-0">
           <button onclick="tapGoal('${g.id}')" class="flex-1 text-left flex items-center justify-between gap-2 cursor-pointer group min-w-0">
@@ -1953,7 +2342,7 @@
               <div class="text-sm font-semibold tracking-wide ${done ? 'text-cyan-200 line-through opacity-80' : 'text-white group-hover:text-cyan-200'}">${escapeHtml(g.name)}</div>
               ${g.note ? `<div class="text-[11px] text-sky-200/70 truncate">${escapeHtml(g.note)}</div>` : ''}
             </div>
-            <span class="font-mono text-sm tabular-nums shrink-0 ${done ? 'text-emerald-300 font-bold' : 'text-sky-100'}">[${g.done}/${g.target}]</span>
+            <span class="font-mono text-sm tabular-nums shrink-0 ${done ? 'text-emerald-300 font-bold' : 'text-sky-100'}">[${g.done}/${g.target}${unit}]</span>
           </button>
           <button onclick="maxGoal('${g.id}')" title="Mark Complete" class="text-[11px] font-mono px-1.5 py-0.5 rounded bg-sky-400/20 hover:bg-sky-400/40 text-cyan-100 cursor-pointer shrink-0">✓</button>
           <button onclick="deleteGoal('${g.id}')" title="Remove Goal" class="text-[11px] text-sky-200/50 hover:text-rose-300 cursor-pointer px-0.5 shrink-0">✕</button>
@@ -1964,11 +2353,12 @@
       const cta = document.getElementById('main-quest-cta');
       const cleared = state.dailyClearedDate === todayKey();
       const allDone = state.dailyGoals.length > 0 && state.dailyGoals.every(g => g.done >= g.target);
+      const estXp = state.canonHardcore ? 160 + Math.floor(state.level * 2) : 75 + Math.floor(state.level * 1.5);
       if (cleared) {
         cta.textContent = 'Daily Quest Cleared ✓';
         cta.className = 'w-full sm:w-auto sm:min-w-[260px] py-3 px-8 rounded-full bg-emerald-400 text-slate-950 font-bold text-sm tracking-wide shadow-[0_0_24px_rgba(52,211,153,0.45)] cursor-pointer';
       } else if (state.questStarted && allDone) {
-        cta.textContent = `Claim Daily Reward (+${75 + Math.floor(state.level * 1.5)} XP)`;
+        cta.textContent = `Claim Rewards (+${estXp} XP, +3 SP, Box)`;
         cta.className = 'w-full sm:w-auto sm:min-w-[260px] py-3 px-8 rounded-full bg-cyan-300 hover:bg-cyan-200 text-slate-950 font-extrabold text-sm tracking-wide shadow-[0_0_28px_rgba(34,211,238,0.65)] cursor-pointer';
       } else if (state.questStarted) {
         cta.textContent = 'Complete Quest';
@@ -1997,12 +2387,14 @@
         el.innerHTML = `<div class="sm:col-span-2 holo-card rounded-xl p-6 text-center text-xs font-mono text-sky-200/70">No quests in this view. Tap “+ New Quest” to add one!</div>`;
         return;
       }
-      el.innerHTML = list.map(q => `
+      el.innerHTML = list.map(q => {
+        const gReward = Number(q.gold) || Math.round(q.xp * 2.5);
+        return `
         <div class="holo-card rounded-xl p-4 flex flex-col justify-between gap-3 ${q.completed ? 'opacity-65' : ''}">
           <div class="flex items-start justify-between gap-2">
             <div>
               <div class="flex items-center gap-1.5 text-[11px] font-mono mb-1">
-                <span class="${q.category === 'boss' ? 'text-rose-300' : 'text-cyan-300'} font-bold">[${q.category === 'boss' ? 'BOSS' : 'SIDE'}]</span>
+                <span class="${q.category === 'boss' ? 'text-rose-300' : 'text-cyan-300'} font-bold">[${q.category === 'boss' ? 'BOSS' : 'NORMAL'}]</span>
                 <span class="px-1.5 py-0.5 rounded bg-sky-400/15 border border-sky-400/30 text-sky-100">${q.rank}-RANK</span>
               </div>
               <div class="text-sm font-bold text-white ${q.completed ? 'line-through' : ''}">${escapeHtml(q.title)}</div>
@@ -2011,13 +2403,17 @@
             <button onclick="deleteExtraQuest('${q.id}')" class="text-sky-300/50 hover:text-rose-300 text-xs cursor-pointer">✕</button>
           </div>
           <div class="flex items-center justify-between pt-2 border-t border-sky-400/15">
-            <span class="text-xs font-mono font-bold text-cyan-300">+${q.xp} XP</span>
+            <div class="flex items-center gap-2 text-xs font-mono font-bold">
+              <span class="text-cyan-300">+${q.xp} XP</span>
+              <span class="text-amber-300">+${gReward}G</span>
+            </div>
             ${q.completed
               ? `<button onclick="reopenExtraQuest('${q.id}')" class="px-3 py-1 rounded-lg bg-[#041226] border border-sky-400/35 text-xs font-mono text-sky-200 cursor-pointer">Redo</button>`
               : `<button onclick="completeExtraQuest('${q.id}')" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-white text-slate-950 text-xs font-bold cursor-pointer">Complete</button>`
             }
           </div>
-        </div>`).join('');
+        </div>`;
+      }).join('');
     }
 
     function renderPathTab() {
@@ -2222,7 +2618,7 @@
     // Keyboard shortcuts
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
-        ['shadow-modal', 'levelup-modal', 'quest-modal', 'goal-modal', 'settings-modal', 'confirm-modal'].forEach(closeModal);
+        ['shadow-modal', 'levelup-modal', 'quest-modal', 'goal-modal', 'settings-modal', 'confirm-modal', 'rules-modal', 'shop-modal', 'reward-modal'].forEach(closeModal);
       }
     });
 
@@ -2258,6 +2654,7 @@
     }
 
     // Boot
+    checkMissedDayPenalty();
     renderStorageDiagnostics();
     updateCountdown();
     setInterval(updateCountdown, 1000);
